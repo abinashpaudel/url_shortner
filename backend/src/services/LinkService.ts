@@ -112,14 +112,24 @@ export class LinkService {
    * @throws AppError NOT_FOUND, UNAUTHORIZED
    */
   async deleteLink(code: string, token: string): Promise<void> {
-    const item = await this.repository.getByCode(code);
+    await this.getAuthorizedLink(code, token);
+    await this.repository.delete(code);
+  }
+
+  /**
+   * Returns the link if it exists and the presented management token matches its stored hash.
+   * The comparison is constant-time (verifyToken).
+   * @throws AppError NOT_FOUND, UNAUTHORIZED
+   */
+  async getAuthorizedLink(code: string, token: string): Promise<LinkItem> {
+    const item = isValidCodeFormat(code) ? await this.repository.getByCode(code) : null;
     if (!item) {
       throw new AppError('NOT_FOUND', 'Short code does not exist.', 404);
     }
     if (!verifyToken(token, item.managementTokenHash)) {
       throw new AppError('UNAUTHORIZED', 'Invalid or missing token.', 401);
     }
-    await this.repository.delete(code);
+    return item;
   }
 
   /** Returns the expiry as Unix epoch seconds, or undefined when no expiry was requested. */

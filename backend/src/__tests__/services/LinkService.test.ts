@@ -364,6 +364,47 @@ describe('LinkService', () => {
     });
   });
 
+  describe('getAuthorizedLink', () => {
+    const item: LinkItem = {
+      code: 'abc123',
+      originalUrl: 'https://example.com/target',
+      createdAt: '2024-12-01T00:00:00.000Z',
+      managementTokenHash: hashToken(FIXED_TOKEN),
+      clickCount: 0,
+      creatorIpHash: hashIp('1.2.3.4'),
+      isCustomAlias: false,
+    };
+
+    it('returns the link when the token matches', async () => {
+      repo.getByCode.mockResolvedValue(item);
+      await expect(service.getAuthorizedLink('abc123', FIXED_TOKEN)).resolves.toEqual(item);
+    });
+
+    it('throws NOT_FOUND (404) when the code does not exist', async () => {
+      repo.getByCode.mockResolvedValue(null);
+      const err = await catchError(service.getAuthorizedLink('nope12', FIXED_TOKEN));
+      expectAppError(err, 'NOT_FOUND', 404);
+    });
+
+    it('throws NOT_FOUND without a database read for an impossible code', async () => {
+      const err = await catchError(service.getAuthorizedLink('favicon.ico', FIXED_TOKEN));
+      expectAppError(err, 'NOT_FOUND', 404);
+      expect(repo.getByCode).not.toHaveBeenCalled();
+    });
+
+    it('throws UNAUTHORIZED (401) for a wrong token', async () => {
+      repo.getByCode.mockResolvedValue(item);
+      const err = await catchError(service.getAuthorizedLink('abc123', 'wrong'));
+      expectAppError(err, 'UNAUTHORIZED', 401);
+    });
+
+    it('rejects the stored hash used as if it were the token', async () => {
+      repo.getByCode.mockResolvedValue(item);
+      const err = await catchError(service.getAuthorizedLink('abc123', item.managementTokenHash));
+      expectAppError(err, 'UNAUTHORIZED', 401);
+    });
+  });
+
   describe('incrementClickCount', () => {
     it('delegates to the repository', async () => {
       repo.incrementClickCount.mockResolvedValue(undefined);

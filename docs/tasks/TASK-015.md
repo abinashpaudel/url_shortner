@@ -3,7 +3,7 @@
 **Scenario**: Brownfield  
 **Depends On**: TASK-013  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -27,14 +27,14 @@ Implement the analytics dashboard API endpoint. This endpoint returns aggregated
 
 ## Acceptance Criteria
 
-- [ ] `GET /api/links/{code}/analytics` with correct token returns `200` with aggregated data
-- [ ] Returns `401` when `x-management-token` header is missing
-- [ ] Returns `401` when token is incorrect
-- [ ] Returns `404` when code does not exist
-- [ ] Response matches `AggregatedAnalytics` shape (all fields present)
-- [ ] Token validation uses hash comparison (not plain string equality)
-- [ ] Error responses include `requestId`
-- [ ] No `any` types
+- [x] `GET /api/links/{code}/analytics` with correct token returns `200` with aggregated data
+- [x] Returns `401` when `x-management-token` header is missing
+- [x] Returns `401` when token is incorrect
+- [x] Returns `404` when code does not exist
+- [x] Response matches `AggregatedAnalytics` shape (all fields present)
+- [x] Token validation uses hash comparison (not plain string equality)
+- [x] Error responses include `requestId`
+- [x] No `any` types
 
 ---
 
