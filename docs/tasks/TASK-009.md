@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-006  
 **Estimated Effort**: 1 hour  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -28,14 +28,14 @@ Implement the delete link handler. This endpoint allows the original link creato
 
 ## Acceptance Criteria
 
-- [ ] `DELETE /api/links/{code}` with correct token returns `204` with empty body
-- [ ] `DELETE /api/links/{code}` with missing `x-management-token` header returns `401`
-- [ ] `DELETE /api/links/{code}` with wrong token returns `401`
-- [ ] `DELETE /api/links/{unknownCode}` returns `404`
-- [ ] `204` response has no body
-- [ ] Error responses include `requestId`
-- [ ] No business logic in handler
-- [ ] No `any` types
+- [x] `DELETE /api/links/{code}` with correct token returns `204` with empty body
+- [x] `DELETE /api/links/{code}` with missing `x-management-token` header returns `401`
+- [x] `DELETE /api/links/{code}` with wrong token returns `401`
+- [x] `DELETE /api/links/{unknownCode}` returns `404`
+- [x] `204` response has no body
+- [x] Error responses include `requestId`
+- [x] No business logic in handler
+- [x] No `any` types
 
 ---
 

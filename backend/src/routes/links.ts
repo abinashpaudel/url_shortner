@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { createLinkHandler } from '../handlers/createLink';
+import { deleteLinkHandler } from '../handlers/deleteLink';
 import type { LinkService } from '../services/LinkService';
 import { AppError } from '../types/errors';
 import type { AppEnv } from '../types/hono';
@@ -21,6 +22,8 @@ export function linksRoutes(linkService: LinkService): Hono<AppEnv> {
     }),
     createLinkHandler(linkService),
   );
+
+  routes.delete('/api/links/:code', deleteLinkHandler(linkService));
 
   return routes;
 }
