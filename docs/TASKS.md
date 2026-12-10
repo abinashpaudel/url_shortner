@@ -46,7 +46,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 
 | # | Task | File | Depends On | Status |
 |---|------|------|-----------|--------|
-| 12 | Implement DynamoDB AnalyticsRepository | [TASK-012](tasks/TASK-012.md) | TASK-001 | ⬜ |
+| 12 | Implement DynamoDB AnalyticsRepository | [TASK-012](tasks/TASK-012.md) | TASK-001 | ✅ |
 | 13 | Implement AnalyticsService (record + aggregate) | [TASK-013](tasks/TASK-013.md) | TASK-012 | ⬜ |
 | 14 | Integrate analytics recording into redirect handler | [TASK-014](tasks/TASK-014.md) | TASK-008, TASK-013 | ⬜ |
 | 15 | Implement GET /api/links/{code}/analytics handler | [TASK-015](tasks/TASK-015.md) | TASK-013 | ⬜ |

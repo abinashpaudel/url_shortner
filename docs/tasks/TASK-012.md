@@ -3,7 +3,7 @@
 **Scenario**: Brownfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -46,13 +46,13 @@ interface AnalyticsEvent {
 
 ## Acceptance Criteria
 
-- [ ] `recordClick` calls `PutCommand` with correct `TableName` and `Item`
-- [ ] `queryByCode` queries with `pk = "LINK#{code}"`
-- [ ] `queryByCode` paginates — does not stop at first 1MB page
-- [ ] `queryByCode` returns empty array for a code with no events (not null, not throws)
-- [ ] Table name from environment variable, not hardcoded
-- [ ] `AnalyticsEvent` type defined in `src/types/analytics.ts`
-- [ ] No `any` types
+- [x] `recordClick` calls `PutCommand` with correct `TableName` and `Item`
+- [x] `queryByCode` queries with `pk = "LINK#{code}"`
+- [x] `queryByCode` paginates — does not stop at first 1MB page
+- [x] `queryByCode` returns empty array for a code with no events (not null, not throws)
+- [x] Table name from environment variable, not hardcoded
+- [x] `AnalyticsEvent` type defined in `src/types/analytics.ts`
+- [x] No `any` types
 
 ---
 
