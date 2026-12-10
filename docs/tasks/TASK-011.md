@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -88,17 +88,17 @@ class AppError extends Error {
 
 ## Acceptance Criteria
 
-- [ ] Every response includes `X-Request-ID` header
-- [ ] `X-Request-ID` is propagated from request if present, otherwise a new UUID
-- [ ] Every request produces two structured JSON log lines (request + response)
-- [ ] Log lines are valid JSON parseable strings
-- [ ] Logger does not log request body or response body
-- [ ] `AppError` thrown in any handler produces correct HTTP status and error envelope
-- [ ] Unknown errors produce `500` with no stack trace in response body
-- [ ] Unknown errors are logged to stdout with full stack trace
-- [ ] `requestId` is included in all error response bodies
-- [ ] All middleware applied globally (not per-route)
-- [ ] No `any` types
+- [x] Every response includes `X-Request-ID` header
+- [x] `X-Request-ID` is propagated from request if present, otherwise a new UUID
+- [x] Every request produces two structured JSON log lines (request + response)
+- [x] Log lines are valid JSON parseable strings
+- [x] Logger does not log request body or response body
+- [x] `AppError` thrown in any handler produces correct HTTP status and error envelope
+- [x] Unknown errors produce `500` with no stack trace in response body
+- [x] Unknown errors are logged to stdout with full stack trace
+- [x] `requestId` is included in all error response bodies
+- [x] All middleware applied globally (not per-route)
+- [x] No `any` types
 
 ---
 
