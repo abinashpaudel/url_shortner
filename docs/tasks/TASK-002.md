@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -43,24 +43,24 @@ The function never throws — it always returns a `ValidationResult`.
 
 ## Acceptance Criteria
 
-- [ ] `validateUrl` is exported from `ValidationService.ts`
-- [ ] Returns `{ valid: true }` for a well-formed `https://example.com` URL
-- [ ] Returns `{ valid: true }` for URLs with paths, query strings, and fragments
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `javascript:alert(1)`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `data:text/html,...`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `file:///etc/passwd`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `vbscript:...`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://localhost`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://127.0.0.1`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://10.0.0.1`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://172.20.0.1`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://192.168.1.1`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://169.254.169.254`
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for empty string
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for a plain string with no scheme
-- [ ] Returns `{ valid: false, error: 'INVALID_URL' }` for a URL > 2048 characters
-- [ ] Function never throws for any input
-- [ ] No `any` types
+- [x] `validateUrl` is exported from `ValidationService.ts`
+- [x] Returns `{ valid: true }` for a well-formed `https://example.com` URL
+- [x] Returns `{ valid: true }` for URLs with paths, query strings, and fragments
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `javascript:alert(1)`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `data:text/html,...`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `file:///etc/passwd`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `vbscript:...`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://localhost`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://127.0.0.1`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://10.0.0.1`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://172.20.0.1`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://192.168.1.1`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for `http://169.254.169.254`
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for empty string
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for a plain string with no scheme
+- [x] Returns `{ valid: false, error: 'INVALID_URL' }` for a URL > 2048 characters
+- [x] Function never throws for any input
+- [x] No `any` types
 
 ---
 
