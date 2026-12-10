@@ -78,6 +78,7 @@ beforeEach(() => {
   app = createApp({
     linkService: new LinkService(links as unknown as LinkRepository, BASE_URL),
     analyticsService: new AnalyticsService(analytics as unknown as AnalyticsRepository),
+    baseUrl: BASE_URL,
   });
   logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
 });
@@ -150,6 +151,20 @@ describe('[TM-002] Open redirect: scheme injection', () => {
 
   it('[TM-002] rejects a link to the shortener itself (hidden destinations, redirect loops)', async () => {
     await expectRejectedAndNotStored(`${BASE_URL}/abc123`);
+  });
+
+  it('[TM-002] rejects a self-link when the service host comes from CloudFront', async () => {
+    const derived = createApp({
+      linkService: new LinkService(links as unknown as LinkRepository, 'http://unused.invalid'),
+      analyticsService: new AnalyticsService(analytics as unknown as AnalyticsRepository),
+    });
+    const res = await derived.request('/api/links', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Forwarded-Host': 'd123.cloudfront.net' },
+      body: JSON.stringify({ url: 'https://d123.cloudfront.net/abc123' }),
+    });
+    expect(res.status).toBe(400);
+    expect(links.items.size).toBe(0);
   });
 
   it('[TM-002] rejects CR/LF so a stored URL cannot inject response headers', async () => {

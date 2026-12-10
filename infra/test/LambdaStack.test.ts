@@ -87,6 +87,31 @@ describe('LambdaStack', () => {
     });
   });
 
+  describe('API key', () => {
+    it('creates a generated Secrets Manager secret with no punctuation', () => {
+      template.hasResourceProperties('AWS::SecretsManager::Secret', {
+        Name: 'url-shortener/api-key',
+        GenerateSecretString: Match.objectLike({ PasswordLength: 40, ExcludePunctuation: true }),
+      });
+    });
+
+    it('passes API_KEY as a CloudFormation dynamic reference, never a literal', () => {
+      const fn = Object.values(template.findResources('AWS::Lambda::Function'))[0] as {
+        Properties: { Environment: { Variables: Record<string, unknown> } };
+      };
+      const apiKey = JSON.stringify(fn.Properties.Environment.Variables.API_KEY);
+      expect(apiKey).toContain('{{resolve:secretsmanager:');
+    });
+
+    it('does not grant the function permission to read the secret at runtime', () => {
+      expect(allActions).not.toContain('secretsmanager:GetSecretValue');
+    });
+
+    it('exports the secret ARN so the frontend build can fetch the key', () => {
+      expect(template.toJSON().Outputs).toHaveProperty('ApiKeySecretArn');
+    });
+  });
+
   describe('IAM policy (least privilege)', () => {
     it('does not grant dynamodb:Scan', () => {
       expect(allActions).not.toContain('dynamodb:Scan');

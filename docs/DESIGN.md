@@ -381,7 +381,7 @@ API Gateway → Lambda → redirectHandler
     │       if item.expiresAt && item.expiresAt < Date.now()/1000
     │       → 410 Gone
     │
-    ├─► [Awaited in parallel, capped at 200 ms; failures logged, never surfaced]
+    ├─► [Awaited in parallel, capped at 1000 ms; failures logged, never surfaced]
     │   Promise.race([Promise.allSettled([
     │     AnalyticsRepository.recordClick({
     │       pk: `LINK#${code}`,
@@ -389,14 +389,14 @@ API Gateway → Lambda → redirectHandler
     │       timestamp, ipHash, userAgent, deviceType, referrer, country
     │     }),
     │     LinkRepository.incrementClickCount(code)
-    │   ]), timeout(200ms)]) ← analytics failure or slowness never breaks redirect
+    │   ]), timeout(1000ms)]) ← analytics failure or slowness never breaks redirect
     │
     └─► Return 302:
         Location: {originalUrl}
         Cache-Control: no-store
 ```
 
-> **Design note (revised in TASK-014)**: The analytics writes are awaited, in parallel, before the 302 is returned. An earlier draft of this design used fire-and-forget on the assumption that in-flight promises complete after the response is sent. That is not how Lambda behaves: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if that environment is not reused. The wait is capped at 200 ms and every error is caught and logged, so a slow or failing analytics write can never break a redirect. The cost is one parallel DynamoDB round trip (~5–10 ms). See ASSUMPTIONS.md (A2).
+> **Design note (revised in TASK-014)**: The analytics writes are awaited, in parallel, before the 302 is returned. An earlier draft of this design used fire-and-forget on the assumption that in-flight promises complete after the response is sent. That is not how Lambda behaves: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if that environment is not reused. The wait is capped at 1000 ms (raised from 200 ms after cold-start writes on Lambda measured ~300 ms) and every error is caught and logged, so a slow or failing analytics write can never break a redirect. The cost is one parallel DynamoDB round trip (~5–10 ms). See ASSUMPTIONS.md (A2).
 
 ---
 
@@ -1044,7 +1044,7 @@ API Gateway             ~1ms       ~5ms     HTTP API (not REST)
 Lambda cold start       0ms*       ~200ms   *warm; arm64 reduces cold start
 Lambda warm execution   ~1ms       ~5ms     
 DynamoDB GetItem        ~2ms       ~10ms    Single-region, same-AZ
-Analytics writes        ~5ms       ~15ms    Parallel; capped at 200 ms
+Analytics writes        ~5ms       ~15ms    Parallel; capped at 1000 ms (cold: ~300ms)
 ─────────────────────────────────────────────────────────────
 Total (warm)            ~6ms       ~25ms    Well within budget
 Total (cold start)      ~200ms     ~240ms   Acceptable; provisioned concurrency optional

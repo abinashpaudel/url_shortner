@@ -19,29 +19,34 @@ const ISO_8601 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d
 
 /** Business rules for creating, resolving and deleting short links. */
 export class LinkService {
-  private readonly baseUrl: string;
-  private readonly baseHost: string;
+  private readonly defaultBaseUrl: string;
 
   /**
    * @param repository data access for the url-links table
-   * @param baseUrl public origin used to build short URLs, e.g. "https://sho.rt"
+   * @param defaultBaseUrl public origin used to build short URLs when the caller does not
+   *        supply one, e.g. "https://sho.rt"
    */
   constructor(
     private readonly repository: LinkRepository,
-    baseUrl: string,
+    defaultBaseUrl: string,
   ) {
-    this.baseUrl = baseUrl.replace(/\/+$/, '');
-    this.baseHost = new URL(this.baseUrl).host;
+    this.defaultBaseUrl = defaultBaseUrl;
   }
 
   /**
    * Validates input, stores a new link and returns it with its raw management token.
    * Only the token's hash is stored; the raw token is returned once and cannot be recovered.
+   * @param baseUrl public origin of this service for this request (see resolveBaseUrl).
+   *        Used to build the short URL and to reject links that point back at the service.
    * @throws AppError INVALID_URL, INVALID_ALIAS, ALIAS_RESERVED, INVALID_EXPIRY,
    *         EXPIRY_IN_PAST, ALIAS_TAKEN, CODE_COLLISION
    */
-  async createLink(input: CreateLinkInput): Promise<CreateLinkResult> {
+  async createLink(
+    input: CreateLinkInput,
+    baseUrl: string = this.defaultBaseUrl,
+  ): Promise<CreateLinkResult> {
     const nowMs = Date.now();
+    const origin = baseUrl.replace(/\/+$/, '');
 
     const urlCheck = validateUrl(input.url);
     if (!urlCheck.valid) {
@@ -49,7 +54,7 @@ export class LinkService {
     }
     const originalUrl = normalizeUrl(input.url);
     // A short link to another short link hides the real destination and can form redirect loops.
-    if (new URL(originalUrl).host === this.baseHost) {
+    if (new URL(originalUrl).host === new URL(origin).host) {
       throw new AppError('INVALID_URL', 'Links to this service cannot be shortened.', 400);
     }
 
@@ -79,7 +84,7 @@ export class LinkService {
 
     return {
       code: item.code,
-      shortUrl: `${this.baseUrl}/${item.code}`,
+      shortUrl: `${origin}/${item.code}`,
       originalUrl: item.originalUrl,
       ...(item.expiresAt !== undefined && {
         expiresAt: new Date(item.expiresAt * 1000).toISOString(),

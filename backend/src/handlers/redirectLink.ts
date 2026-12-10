@@ -6,8 +6,14 @@ import type { AppEnv } from '../types/hono';
 import { getClientIp } from '../utils/clientIp';
 import { log } from '../utils/log';
 
-/** Upper bound on how long click tracking may delay a redirect. DynamoDB writes normally take ~5-10 ms. */
-export const DEFAULT_ANALYTICS_TIMEOUT_MS = 200;
+/**
+ * Upper bound on how long click tracking may delay a redirect.
+ * Warm writes take ~5-10 ms. The first writes in a new Lambda environment measured ~300 ms
+ * (SDK credential set-up plus a second TLS connection), which a 200 ms cap cut off: the
+ * write was then frozen with the environment and lost if it was not reused. 1000 ms covers
+ * the cold path; the cap only bites during a DynamoDB slowdown.
+ */
+export const DEFAULT_ANALYTICS_TIMEOUT_MS = 1000;
 
 export interface RedirectOptions {
   analyticsTimeoutMs?: number;

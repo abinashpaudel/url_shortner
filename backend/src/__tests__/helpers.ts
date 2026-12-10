@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { createApp } from '../app';
+import type { Services } from '../container';
 import type { RedirectOptions } from '../handlers/redirectLink';
 import type { AnalyticsService } from '../services/AnalyticsService';
 import type { LinkService } from '../services/LinkService';
@@ -29,8 +30,14 @@ export function makeTestApp(
   linkService: LinkService,
   analyticsService: AnalyticsService = mockAnalyticsService(),
   redirectOptions?: RedirectOptions,
+  extra: Partial<Pick<Services, 'baseUrl' | 'apiKey' | 'apiKeyRequired'>> = {},
 ): Hono<AppEnv> {
-  return createApp({ linkService, analyticsService, ...(redirectOptions && { redirectOptions }) });
+  return createApp({
+    linkService,
+    analyticsService,
+    ...(redirectOptions && { redirectOptions }),
+    ...extra,
+  });
 }
 
 export function silenceLogs(): jest.SpyInstance {

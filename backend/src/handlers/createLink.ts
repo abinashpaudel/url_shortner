@@ -3,6 +3,7 @@ import type { LinkService } from '../services/LinkService';
 import { AppError } from '../types/errors';
 import type { AppEnv } from '../types/hono';
 import type { CreateLinkInput } from '../types/link';
+import { resolveBaseUrl } from '../utils/baseUrl';
 import { getClientIp } from '../utils/clientIp';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -38,7 +39,7 @@ function parseBody(body: unknown): Omit<CreateLinkInput, 'creatorIp'> {
 }
 
 /** POST /api/links: creates a short link. */
-export function createLinkHandler(linkService: LinkService): Handler<AppEnv> {
+export function createLinkHandler(linkService: LinkService, baseUrl?: string): Handler<AppEnv> {
   return async (c) => {
     let body: unknown;
     try {
@@ -48,10 +49,10 @@ export function createLinkHandler(linkService: LinkService): Handler<AppEnv> {
     }
 
     const input = parseBody(body);
-    const result = await linkService.createLink({
-      ...input,
-      creatorIp: getClientIp(c.req.header('x-forwarded-for')),
-    });
+    const result = await linkService.createLink(
+      { ...input, creatorIp: getClientIp(c.req.header('x-forwarded-for')) },
+      resolveBaseUrl(c, baseUrl),
+    );
 
     // The response carries the one-time management token, so it must never be cached.
     c.header('Cache-Control', 'no-store');

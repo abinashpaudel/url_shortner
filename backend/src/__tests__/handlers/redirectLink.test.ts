@@ -336,9 +336,9 @@ describe('GET /:code', () => {
       expect(analytics.recordClick).not.toHaveBeenCalled();
     });
 
-    it('uses a 200 ms timeout by default', async () => {
+    it('uses a 1000 ms timeout by default (covers cold-start writes)', async () => {
       const { DEFAULT_ANALYTICS_TIMEOUT_MS } = await import('../../handlers/redirectLink');
-      expect(DEFAULT_ANALYTICS_TIMEOUT_MS).toBe(200);
+      expect(DEFAULT_ANALYTICS_TIMEOUT_MS).toBe(1000);
     });
   });
 });

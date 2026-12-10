@@ -17,8 +17,12 @@ export function createApp(services: Services): Hono<AppEnv> {
   app.use('*', logger);
 
   app.route('/', health);
-  app.route('/', linksRoutes(services.linkService));
-  app.route('/', analyticsRoutes(services.linkService, services.analyticsService));
+  const apiKey = {
+    required: services.apiKeyRequired ?? false,
+    ...(services.apiKey && { apiKey: services.apiKey }),
+  };
+  app.route('/', linksRoutes(services.linkService, apiKey, services.baseUrl));
+  app.route('/', analyticsRoutes(services.linkService, services.analyticsService, apiKey));
   // Must stay last: '/:code' would otherwise shadow fixed single-segment routes.
   app.route(
     '/',

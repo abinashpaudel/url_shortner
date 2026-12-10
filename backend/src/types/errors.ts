@@ -10,6 +10,7 @@ export type AppErrorCode =
   | 'ALIAS_TAKEN'
   | 'CODE_COLLISION'
   | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'EXPIRED'
   | 'RATE_LIMITED'

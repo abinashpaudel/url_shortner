@@ -66,12 +66,15 @@ describe('POST /api/links', () => {
         customAlias: 'my-link',
         expiresAt: '2030-01-01T00:00:00Z',
       });
-      expect(service.createLink).toHaveBeenCalledWith({
-        url: 'https://example.com/long',
-        customAlias: 'my-link',
-        expiresAt: '2030-01-01T00:00:00Z',
-        creatorIp: 'unknown',
-      });
+      expect(service.createLink).toHaveBeenCalledWith(
+        {
+          url: 'https://example.com/long',
+          customAlias: 'my-link',
+          expiresAt: '2030-01-01T00:00:00Z',
+          creatorIp: 'unknown',
+        },
+        'http://localhost',
+      );
     });
 
     it('omits optional fields that were not provided', async () => {
@@ -89,11 +92,34 @@ describe('POST /api/links', () => {
     });
   });
 
+  describe('base URL for the short link', () => {
+    it('uses the origin the request arrived on by default', async () => {
+      await post({ url: 'https://example.com' });
+      expect(service.createLink.mock.calls[0]?.[1]).toBe('http://localhost');
+    });
+
+    it('uses X-Forwarded-Host (set by CloudFront) over https', async () => {
+      await post({ url: 'https://example.com' }, { 'X-Forwarded-Host': 'd123.cloudfront.net' });
+      expect(service.createLink.mock.calls[0]?.[1]).toBe('https://d123.cloudfront.net');
+    });
+
+    it('prefers a configured base URL over any header', async () => {
+      const configured = makeTestApp(service, undefined, undefined, { baseUrl: 'https://sho.rt' });
+      await configured.request('/api/links', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-Host': 'evil.example' },
+        body: JSON.stringify({ url: 'https://example.com' }),
+      });
+      expect(service.createLink.mock.calls[0]?.[1]).toBe('https://sho.rt');
+    });
+  });
+
   describe('client IP', () => {
     it('uses the first X-Forwarded-For address as creatorIp', async () => {
       await post({ url: 'https://example.com' }, { 'X-Forwarded-For': '203.0.113.7, 10.0.0.1' });
       expect(service.createLink).toHaveBeenCalledWith(
         expect.objectContaining({ creatorIp: '203.0.113.7' }),
+        expect.any(String),
       );
     });
 
@@ -102,6 +128,7 @@ describe('POST /api/links', () => {
       expect(res.status).toBe(201);
       expect(service.createLink).toHaveBeenCalledWith(
         expect.objectContaining({ creatorIp: 'unknown' }),
+        expect.any(String),
       );
     });
   });

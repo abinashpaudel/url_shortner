@@ -24,10 +24,10 @@ The handler should:
 3. If found:
    a. Build `RecordClickInput` from request headers
    b. Call `AnalyticsService.recordClick(input)` and `LinkService.incrementClickCount(code)` in parallel
-   c. Await both, capped at 200 ms, catching and logging every error
+   c. Await both, capped at 1000 ms, catching and logging every error
    d. Return `302 Found`
 
-> **Revised during implementation.** This task originally specified fire-and-forget (do not await). That loses data on Lambda: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if the environment is not reused. The writes are now awaited in parallel with a 200 ms cap, which keeps the original intent (tracking never breaks or noticeably slows a redirect) at a cost of ~5–10 ms. See ASSUMPTIONS.md A2. The counter is incremented through `LinkService` rather than `LinkRepository` so the handler does not reach past the service layer.
+> **Revised during implementation.** This task originally specified fire-and-forget (do not await). That loses data on Lambda: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if the environment is not reused. The writes are now awaited in parallel with a cap (200 ms at first, raised to 1000 ms in TASK-022 after measuring cold-start writes on Lambda), which keeps the original intent (tracking never breaks or noticeably slows a redirect) at a cost of ~5–10 ms. See ASSUMPTIONS.md A2. The counter is incremented through `LinkService` rather than `LinkRepository` so the handler does not reach past the service layer.
 
 **Headers to extract:**
 | Field | Header |
@@ -44,7 +44,7 @@ The handler should:
 - [x] Redirect handler still returns `302` with correct `Location` header
 - [x] `AnalyticsService.recordClick` is called on every successful redirect
 - [x] The click counter is incremented on every successful redirect (via `LinkService.incrementClickCount`)
-- [x] Analytics writes run in parallel and are awaited with a 200 ms cap *(revised from "NOT awaited"; see note above)*
+- [x] Analytics writes run in parallel and are awaited with a 1000 ms cap *(revised from "NOT awaited"; see note above)*
 - [x] A failure in `AnalyticsService.recordClick` does NOT cause the redirect to return a non-302 status
 - [x] A failure in `incrementClickCount` does NOT cause the redirect to return a non-302 status
 - [x] `NOT_FOUND` and `EXPIRED` paths do NOT trigger analytics recording

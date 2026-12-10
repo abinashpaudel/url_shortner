@@ -4,6 +4,7 @@ import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as logs from 'aws-cdk-lib/aws-logs';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import { Construct } from 'constructs';
 
 export interface LambdaStackProps extends cdk.StackProps {
@@ -25,9 +26,19 @@ export const BACKEND_DIST = path.join(__dirname, '..', '..', 'backend', 'dist');
  */
 export class LambdaStack extends cdk.Stack {
   public readonly fn: lambda.Function;
+  public readonly apiKeySecret: secretsmanager.Secret;
 
   constructor(scope: Construct, id: string, props: LambdaStackProps) {
     super(scope, id, props);
+
+    // Random x-api-key for the protected routes. It is shipped in the public frontend, so it is a
+    // client identifier rather than a secret (SPECIFICATION.md 9.2); Secrets Manager is used to
+    // generate it randomly and to let it be rotated without a code change.
+    this.apiKeySecret = new secretsmanager.Secret(this, 'ApiKey', {
+      secretName: 'url-shortener/api-key',
+      description: 'x-api-key for the URL shortener API (shipped in the public frontend)',
+      generateSecretString: { passwordLength: 40, excludePunctuation: true, includeSpace: false },
+    });
 
     const logGroup = new logs.LogGroup(this, 'ApiFunctionLogs', {
       logGroupName: '/aws/lambda/url-shortener-api',
@@ -53,6 +64,10 @@ export class LambdaStack extends cdk.Stack {
         NODE_ENV: 'production',
         // Stack traces in CloudWatch point at the TypeScript source, not the bundle.
         NODE_OPTIONS: '--enable-source-maps',
+        // Resolved by CloudFormation at deploy time ({{resolve:secretsmanager:...}}), so the value
+        // never appears in the template. It is visible in the Lambda console, which is acceptable
+        // for a key that is public by design.
+        API_KEY: this.apiKeySecret.secretValue.unsafeUnwrap(),
       },
     });
 
@@ -85,5 +100,6 @@ export class LambdaStack extends cdk.Stack {
 
     new cdk.CfnOutput(this, 'LambdaFunctionArn', { value: this.fn.functionArn });
     new cdk.CfnOutput(this, 'LambdaFunctionName', { value: this.fn.functionName });
+    new cdk.CfnOutput(this, 'ApiKeySecretArn', { value: this.apiKeySecret.secretArn });
   }
 }
