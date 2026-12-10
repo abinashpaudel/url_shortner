@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 30 minutes  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -32,13 +32,13 @@ export function hashToken(token: string): string  // returns SHA-256 hex
 
 ## Acceptance Criteria
 
-- [ ] `generateToken()` returns a valid UUID v4 format (`xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx`)
-- [ ] Two consecutive `generateToken()` calls return different values
-- [ ] `hashToken('hello')` returns `'2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'` (known SHA-256 of "hello")
-- [ ] `hashToken` is deterministic — same input always produces same output
-- [ ] `hashToken` output is always 64 hex characters (SHA-256 = 256 bits = 32 bytes = 64 hex chars)
-- [ ] Neither function throws for valid inputs
-- [ ] No `any` types
+- [x] `generateToken()` returns a valid UUID v4 format (`xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx`)
+- [x] Two consecutive `generateToken()` calls return different values
+- [x] `hashToken('hello')` returns `'2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'` (known SHA-256 of "hello")
+- [x] `hashToken` is deterministic — same input always produces same output
+- [x] `hashToken` output is always 64 hex characters (SHA-256 = 256 bits = 32 bytes = 64 hex chars)
+- [x] Neither function throws for valid inputs
+- [x] No `any` types
 
 ---
 
