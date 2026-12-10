@@ -3,7 +3,7 @@
 **Scenario**: Ambiguous — "Make the links more secure"  
 **Depends On**: TASK-004, TASK-005  
 **Estimated Effort**: 1 hour  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -45,15 +45,15 @@ Export `verifyToken` from `tokenGenerator.ts`.
 
 ## Acceptance Criteria
 
-- [ ] `LinkRepository.create` does NOT accept a raw token parameter — only `managementTokenHash`
-- [ ] `LinkService.createLink` calls `hashToken(rawToken)` and passes only the hash to repository
-- [ ] `LinkService.createLink` returns raw `managementToken` in result (shown to user) but NEVER the hash
-- [ ] Token verification in `getAnalytics` and `deleteLink` uses `verifyToken` (constant-time), not `===`
-- [ ] `verifyToken(rawToken, storedHash)` returns `true` for a correct token
-- [ ] `verifyToken(wrongToken, storedHash)` returns `false`
-- [ ] `verifyToken` uses `crypto.timingSafeEqual`
-- [ ] DynamoDB item in url-links table has `managementTokenHash` field (not `managementToken`)
-- [ ] No `any` types
+- [x] `LinkRepository.create` does NOT accept a raw token parameter — only `managementTokenHash`
+- [x] `LinkService.createLink` calls `hashToken(rawToken)` and passes only the hash to repository
+- [x] `LinkService.createLink` returns raw `managementToken` in result (shown to user) but NEVER the hash
+- [x] Token verification in `getAnalytics` and `deleteLink` uses `verifyToken` (constant-time), not `===`
+- [x] `verifyToken(rawToken, storedHash)` returns `true` for a correct token
+- [x] `verifyToken(wrongToken, storedHash)` returns `false`
+- [x] `verifyToken` uses `crypto.timingSafeEqual`
+- [x] DynamoDB item in url-links table has `managementTokenHash` field (not `managementToken`)
+- [x] No `any` types
 
 ---
 

@@ -4,13 +4,18 @@ import { AppError } from '../../types/errors';
 import type { LinkItem } from '../../types/link';
 import { generateCode } from '../../utils/codeGenerator';
 import { hashIp } from '../../utils/hashIp';
-import { generateToken, hashToken } from '../../utils/tokenGenerator';
+import { generateToken, hashToken, verifyToken } from '../../utils/tokenGenerator';
 
 jest.mock('../../utils/codeGenerator');
 jest.mock('../../utils/tokenGenerator', () => ({
   ...jest.requireActual('../../utils/tokenGenerator'),
   generateToken: jest.fn(),
+  verifyToken: jest.fn(),
 }));
+
+const { verifyToken: realVerifyToken } = jest.requireActual<
+  typeof import('../../utils/tokenGenerator')
+>('../../utils/tokenGenerator');
 
 const FIXED_NOW = new Date('2024-12-10T10:00:00.000Z');
 const FIXED_TOKEN = '550e8400-e29b-41d4-a716-446655440000';
@@ -18,6 +23,7 @@ const BASE_URL = 'https://sho.rt';
 
 const mockedGenerateCode = generateCode as jest.MockedFunction<typeof generateCode>;
 const mockedGenerateToken = generateToken as jest.MockedFunction<typeof generateToken>;
+const mockedVerifyToken = verifyToken as jest.MockedFunction<typeof verifyToken>;
 
 function makeRepo(): jest.Mocked<LinkRepository> {
   return {
@@ -53,6 +59,8 @@ describe('LinkService', () => {
     service = new LinkService(repo, BASE_URL);
     mockedGenerateCode.mockReturnValue('abc123');
     mockedGenerateToken.mockReturnValue(FIXED_TOKEN);
+    // Real constant-time comparison unless a test overrides it.
+    mockedVerifyToken.mockImplementation(realVerifyToken);
   });
 
   afterEach(() => {
@@ -430,6 +438,53 @@ describe('LinkService', () => {
       repo.getByCode.mockResolvedValue(item);
       const err = await catchError(service.getAuthorizedLink('abc123', item.managementTokenHash));
       expectAppError(err, 'UNAUTHORIZED', 401);
+    });
+  });
+
+  describe('token storage and verification contract (TASK-017)', () => {
+    const item: LinkItem = {
+      code: 'abc123',
+      originalUrl: 'https://example.com/target',
+      createdAt: '2024-12-01T00:00:00.000Z',
+      managementTokenHash: hashToken(FIXED_TOKEN),
+      clickCount: 0,
+      creatorIpHash: hashIp('1.2.3.4'),
+      isCustomAlias: false,
+    };
+
+    it('createLink stores only managementTokenHash; no field holds the raw token', async () => {
+      await service.createLink({ url: 'https://example.com', creatorIp: '1.2.3.4' });
+      const stored = repo.create.mock.calls[0]?.[0] as LinkItem;
+      expect(Object.keys(stored)).toContain('managementTokenHash');
+      expect(Object.values(stored)).not.toContain(FIXED_TOKEN);
+    });
+
+    it('the stored hash is the SHA-256 of the token returned to the caller', async () => {
+      const result = await service.createLink({ url: 'https://example.com', creatorIp: '1.2.3.4' });
+      const stored = repo.create.mock.calls[0]?.[0] as LinkItem;
+      expect(stored.managementTokenHash).toBe(hashToken(result.managementToken));
+      expect(stored.managementTokenHash).toMatch(/^[0-9a-f]{64}$/);
+    });
+
+    it('getAuthorizedLink checks the token with verifyToken against the stored hash', async () => {
+      repo.getByCode.mockResolvedValue(item);
+      await service.getAuthorizedLink('abc123', FIXED_TOKEN);
+      expect(mockedVerifyToken).toHaveBeenCalledWith(FIXED_TOKEN, item.managementTokenHash);
+    });
+
+    it('access is decided by verifyToken, not string equality', async () => {
+      // Even the correct token is refused if verifyToken says no.
+      mockedVerifyToken.mockReturnValue(false);
+      repo.getByCode.mockResolvedValue(item);
+      const err = await catchError(service.getAuthorizedLink('abc123', FIXED_TOKEN));
+      expectAppError(err, 'UNAUTHORIZED', 401);
+    });
+
+    it('deleteLink goes through verifyToken before deleting', async () => {
+      mockedVerifyToken.mockReturnValue(false);
+      repo.getByCode.mockResolvedValue(item);
+      await catchError(service.deleteLink('abc123', FIXED_TOKEN));
+      expect(repo.delete).not.toHaveBeenCalled();
     });
   });
 
