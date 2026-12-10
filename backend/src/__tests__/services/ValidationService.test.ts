@@ -204,6 +204,18 @@ describe('validateAlias', () => {
     expect(validateAlias('admin-panel')).toEqual({ valid: true });
   });
 
+  it.each(['analytics', 'Analytics', 'assets', 'ASSETS'])(
+    'reserves the frontend path %s',
+    (alias) => {
+      expect(validateAlias(alias)).toMatchObject({ valid: false, error: 'ALIAS_RESERVED' });
+    },
+  );
+
+  it('checks reserved words before the format, so dotted names report ALIAS_RESERVED', () => {
+    expect(validateAlias('favicon.ico')).toMatchObject({ error: 'ALIAS_RESERVED' });
+    expect(validateAlias('ROBOTS.TXT')).toMatchObject({ error: 'ALIAS_RESERVED' });
+  });
+
   it('exports at least 10 reserved aliases', () => {
     expect(RESERVED_ALIASES.length).toBeGreaterThanOrEqual(10);
   });

@@ -133,6 +133,8 @@ export const RESERVED_ALIASES: readonly string[] = [
   'health', // health check endpoint
   'static', // static asset path
   'dashboard', // frontend route
+  'analytics', // frontend route (/analytics/:code)
+  'assets', // Vite build output folder served by the frontend
   'admin', // administrative connotation
   'login', // future auth route
   'logout', // future auth route

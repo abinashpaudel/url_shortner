@@ -3,7 +3,7 @@
 **Scenario**: Ambiguous — "Make the links more secure"  
 **Depends On**: TASK-003  
 **Estimated Effort**: 30 minutes  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -42,13 +42,13 @@ export const RESERVED_ALIASES = [
 
 ## Acceptance Criteria
 
-- [ ] `RESERVED_ALIASES` exported as a constant array
-- [ ] `validateAlias` checks against `RESERVED_ALIASES` case-insensitively
-- [ ] `validateAlias('API')` → `ALIAS_RESERVED` (uppercase blocked)
-- [ ] `validateAlias('Admin')` → `ALIAS_RESERVED` (mixed case blocked)
-- [ ] `validateAlias('api')` → `ALIAS_RESERVED`
-- [ ] `validateAlias('mylink')` → valid (not in blocklist)
-- [ ] Adding a new word to `RESERVED_ALIASES` automatically blocks it without code changes elsewhere
+- [x] `RESERVED_ALIASES` exported as a constant array
+- [x] `validateAlias` checks against `RESERVED_ALIASES` case-insensitively
+- [x] `validateAlias('API')` → `ALIAS_RESERVED` (uppercase blocked)
+- [x] `validateAlias('Admin')` → `ALIAS_RESERVED` (mixed case blocked)
+- [x] `validateAlias('api')` → `ALIAS_RESERVED`
+- [x] `validateAlias('mylink')` → valid (not in blocklist)
+- [x] Adding a new word to `RESERVED_ALIASES` automatically blocks it without code changes elsewhere
 
 ---
 
