@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: —  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -33,16 +33,16 @@ Set up the backend Lambda function project from scratch. This is the foundation 
 
 ## Acceptance Criteria
 
-- [ ] `backend/` directory exists with its own `package.json`
-- [ ] `npm run dev` starts a local HTTP server on port 3000 that responds to requests
-- [ ] `npm run build` produces `backend/dist/index.js` as a single bundled file via esbuild
-- [ ] `npm run test` runs Jest with zero errors (even with no test files yet)
-- [ ] `npm run lint` runs ESLint with zero errors on the scaffolded files
-- [ ] `GET /health` returns `{ "status": "ok" }` (placeholder handler)
-- [ ] Project structure matches `DESIGN.md` section 2.2 (all directories created, with `.gitkeep` or placeholder files)
-- [ ] `tsconfig.json` has `strict: true`, `target: ES2020`, `module: CommonJS`
-- [ ] No `any` types in scaffolded files
-- [ ] `.env.example` file documents required environment variables: `LINKS_TABLE`, `ANALYTICS_TABLE`, `ALLOWED_ORIGIN`, `PORT`
+- [x] `backend/` directory exists with its own `package.json`
+- [x] `npm run dev` starts a local HTTP server on port 3000 that responds to requests
+- [x] `npm run build` produces `backend/dist/index.js` as a single bundled file via esbuild
+- [x] `npm run test` runs Jest with zero errors (even with no test files yet)
+- [x] `npm run lint` runs ESLint with zero errors on the scaffolded files
+- [x] `GET /health` returns `{ "status": "ok" }` (placeholder handler)
+- [x] Project structure matches `DESIGN.md` section 2.2 (all directories created, with `.gitkeep` or placeholder files)
+- [x] `tsconfig.json` has `strict: true`, `target: ES2020`, `module: CommonJS`
+- [x] No `any` types in scaffolded files
+- [x] `.env.example` file documents required environment variables: `LINKS_TABLE`, `ANALYTICS_TABLE`, `ALLOWED_ORIGIN`, `PORT`
 
 ---
 
