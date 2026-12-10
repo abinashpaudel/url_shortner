@@ -1044,7 +1044,7 @@ API Gateway             ~1ms       ~5ms     HTTP API (not REST)
 Lambda cold start       0ms*       ~200ms   *warm; arm64 reduces cold start
 Lambda warm execution   ~1ms       ~5ms     
 DynamoDB GetItem        ~2ms       ~10ms    Single-region, same-AZ
-Analytics PutItem       ~3ms       ~15ms    Non-blocking — not in critical path
+Analytics writes        ~5ms       ~15ms    Parallel; capped at 200 ms
 ─────────────────────────────────────────────────────────────
 Total (warm)            ~6ms       ~25ms    Well within budget
 Total (cold start)      ~200ms     ~240ms   Acceptable; provisioned concurrency optional

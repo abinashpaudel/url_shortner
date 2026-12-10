@@ -23,11 +23,11 @@ The handler should:
 2. If not found or expired, return error (unchanged)
 3. If found:
    a. Build `RecordClickInput` from request headers
-   b. Call `AnalyticsService.recordClick(input)` — do NOT await (fire-and-forget)
-   c. Also call `LinkRepository.incrementClickCount(code)` — do NOT await
-   d. Immediately return `302 Found`
+   b. Call `AnalyticsService.recordClick(input)` and `LinkService.incrementClickCount(code)` in parallel
+   c. Await both, capped at 200 ms, catching and logging every error
+   d. Return `302 Found`
 
-The fire-and-forget is intentional. Under Lambda's execution model, in-flight promises typically complete before the function freezes after returning the response. The acceptable trade-off (losing <0.1% of events) is documented in ASSUMPTIONS.md (A2).
+> **Revised during implementation.** This task originally specified fire-and-forget (do not await). That loses data on Lambda: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if the environment is not reused. The writes are now awaited in parallel with a 200 ms cap, which keeps the original intent (tracking never breaks or noticeably slows a redirect) at a cost of ~5–10 ms. See ASSUMPTIONS.md A2. The counter is incremented through `LinkService` rather than `LinkRepository` so the handler does not reach past the service layer.
 
 **Headers to extract:**
 | Field | Header |
@@ -43,8 +43,8 @@ The fire-and-forget is intentional. Under Lambda's execution model, in-flight pr
 
 - [x] Redirect handler still returns `302` with correct `Location` header
 - [x] `AnalyticsService.recordClick` is called on every successful redirect
-- [x] `LinkRepository.incrementClickCount` is called on every successful redirect
-- [x] Analytics call is NOT awaited (fire-and-forget)
+- [x] The click counter is incremented on every successful redirect (via `LinkService.incrementClickCount`)
+- [x] Analytics writes run in parallel and are awaited with a 200 ms cap *(revised from "NOT awaited"; see note above)*
 - [x] A failure in `AnalyticsService.recordClick` does NOT cause the redirect to return a non-302 status
 - [x] A failure in `incrementClickCount` does NOT cause the redirect to return a non-302 status
 - [x] `NOT_FOUND` and `EXPIRED` paths do NOT trigger analytics recording
