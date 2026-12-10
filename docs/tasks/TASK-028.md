@@ -3,7 +3,7 @@
 **Scenario**: Frontend  
 **Depends On**: TASK-026  
 **Estimated Effort**: 3 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -47,23 +47,31 @@ Implement the Analytics Dashboard page (`/analytics/:code`). This page is token-
 
 ---
 
+## Implementation Notes
+
+- After reading the token from router state, the page **replaces the history entry with empty state**, so the token is not kept in browser history. A reload asks for the token again.
+- A wrong token (401) returns to the token gate with "Invalid token" so the user can retry without leaving the page.
+- The dashboard also shows the short URL with a copy button and a **Refresh** button; charts show "No clicks yet" when empty; country codes are shown with their names (`Intl.DisplayNames`) and share of clicks.
+- Delete uses an inline confirmation (`role="alertdialog"`) instead of `window.confirm`, so it is testable and styled.
+- Clicks by day are grouped by UTC date (the API groups by UTC); the chart title says so.
+
 ## Acceptance Criteria
 
-- [ ] Page renders at `/analytics/:code`
-- [ ] Shows `TokenGate` when no token is in router state
-- [ ] Token passed via router state bypasses the gate
-- [ ] Token input is `type="password"` (not plain text)
-- [ ] All five dashboard components render with data
-- [ ] `ClicksChart` renders a line chart with dates on x-axis
-- [ ] `ReferrersChart` renders a horizontal bar chart
-- [ ] `DevicePieChart` renders a pie chart
-- [ ] `CountryTable` renders a table sorted by count descending
-- [ ] 401 error shows "Invalid token" message
-- [ ] 404 error shows "Link not found" message
-- [ ] Delete button triggers confirmation before deleting
-- [ ] After delete, user sees confirmation and dashboard is cleared
-- [ ] Token is NOT present in the page URL at any point
-- [ ] No `any` types
+- [x] Page renders at `/analytics/:code`
+- [x] Shows `TokenGate` when no token is in router state
+- [x] Token passed via router state bypasses the gate
+- [x] Token input is `type="password"` (not plain text)
+- [x] All five dashboard components render with data
+- [x] `ClicksChart` renders a line chart with dates on x-axis
+- [x] `ReferrersChart` renders a horizontal bar chart
+- [x] `DevicePieChart` renders a pie chart
+- [x] `CountryTable` renders a table sorted by count descending
+- [x] 401 error shows "Invalid token" message
+- [x] 404 error shows "Link not found" message
+- [x] Delete button triggers confirmation before deleting
+- [x] After delete, user sees confirmation and dashboard is cleared
+- [x] Token is NOT present in the page URL at any point
+- [x] No `any` types
 
 ---
 
