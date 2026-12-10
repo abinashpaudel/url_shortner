@@ -7,6 +7,7 @@ import { generateToken, hashToken, verifyToken } from '../utils/tokenGenerator';
 import {
   isReservedAlias,
   isValidCodeFormat,
+  normalizeUrl,
   validateAlias,
   validateUrl,
 } from './ValidationService';
@@ -19,6 +20,7 @@ const ISO_8601 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d
 /** Business rules for creating, resolving and deleting short links. */
 export class LinkService {
   private readonly baseUrl: string;
+  private readonly baseHost: string;
 
   /**
    * @param repository data access for the url-links table
@@ -29,6 +31,7 @@ export class LinkService {
     baseUrl: string,
   ) {
     this.baseUrl = baseUrl.replace(/\/+$/, '');
+    this.baseHost = new URL(this.baseUrl).host;
   }
 
   /**
@@ -44,6 +47,11 @@ export class LinkService {
     if (!urlCheck.valid) {
       throw new AppError(urlCheck.error, urlCheck.message, 400);
     }
+    const originalUrl = normalizeUrl(input.url);
+    // A short link to another short link hides the real destination and can form redirect loops.
+    if (new URL(originalUrl).host === this.baseHost) {
+      throw new AppError('INVALID_URL', 'Links to this service cannot be shortened.', 400);
+    }
 
     if (input.customAlias !== undefined) {
       const aliasCheck = validateAlias(input.customAlias);
@@ -56,7 +64,7 @@ export class LinkService {
 
     const managementToken = generateToken();
     const baseItem: Omit<LinkItem, 'code' | 'isCustomAlias'> = {
-      originalUrl: input.url,
+      originalUrl,
       createdAt: new Date(nowMs).toISOString(),
       ...(expiresAtSeconds !== undefined && { expiresAt: expiresAtSeconds }),
       managementTokenHash: hashToken(managementToken),

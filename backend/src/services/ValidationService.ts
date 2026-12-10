@@ -32,10 +32,13 @@ function isPrivateIPv4(host: string): boolean {
   return (
     a === 0 || // 0.0.0.0/8 (unspecified)
     a === 10 || // 10.0.0.0/8 (RFC1918)
+    (a === 100 && b >= 64 && b <= 127) || // 100.64.0.0/10 (carrier-grade NAT, often internal)
     a === 127 || // 127.0.0.0/8 (loopback)
     (a === 169 && b === 254) || // 169.254.0.0/16 (link-local, AWS IMDS)
     (a === 172 && b >= 16 && b <= 31) || // 172.16.0.0/12 (RFC1918)
-    (a === 192 && b === 168) // 192.168.0.0/16 (RFC1918)
+    (a === 192 && b === 168) || // 192.168.0.0/16 (RFC1918)
+    (a === 198 && (b === 18 || b === 19)) || // 198.18.0.0/15 (benchmarking)
+    a >= 224 // 224.0.0.0/4 multicast, 240.0.0.0/4 reserved, broadcast
   );
 }
 
@@ -95,6 +98,15 @@ export function validateUrl(input: unknown): ValidationResult {
     if (parsed.hostname.length === 0) {
       return invalid('URL must include a hostname.');
     }
+    // "https://google.com@evil.com" goes to evil.com; the part before "@" is a username.
+    // Rejecting all credentials also stops passwords from being stored in links.
+    if (parsed.username !== '' || parsed.password !== '') {
+      return invalid('URL must not contain a username or password.');
+    }
+    // Normalisation can lengthen a URL (percent-encoding, punycode), so check the stored form too.
+    if (parsed.href.length > MAX_URL_LENGTH) {
+      return invalid(`URL must not exceed ${MAX_URL_LENGTH} characters.`);
+    }
     if (isBlockedHostname(parsed.hostname)) {
       return invalid('URL host is not allowed.');
     }
@@ -104,6 +116,15 @@ export function validateUrl(input: unknown): ValidationResult {
     // Defensive: this function must never throw.
     return invalid('URL could not be validated.');
   }
+}
+
+/**
+ * Returns the URL in the form that is stored and sent in the Location header: the WHATWG
+ * serialisation, which is plain ASCII (punycode hosts, percent-encoded path and query).
+ * Call only after validateUrl has accepted the input.
+ */
+export function normalizeUrl(input: string): string {
+  return new URL(input).href;
 }
 
 /** Aliases that would collide with system routes or common conventions. Compared case-insensitively. */

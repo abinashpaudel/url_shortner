@@ -59,7 +59,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 
 | # | Task | File | Depends On | Status |
 |---|------|------|-----------|--------|
-| 16 | Harden URL validation (private IPs, scheme allowlist) | [TASK-016](tasks/TASK-016.md) | TASK-002 | ⬜ |
+| 16 | Harden URL validation (private IPs, scheme allowlist) | [TASK-016](tasks/TASK-016.md) | TASK-002 | ✅ |
 | 17 | Implement management token hash storage and verification | [TASK-017](tasks/TASK-017.md) | TASK-004, TASK-005 | ⬜ |
 | 18 | Implement reserved alias blocklist | [TASK-018](tasks/TASK-018.md) | TASK-003 | ⬜ |
 | 19 | Write security-focused unit test suite | [TASK-019](tasks/TASK-019.md) | TASK-016, TASK-017, TASK-018 | ⬜ |

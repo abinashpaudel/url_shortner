@@ -126,6 +126,34 @@ describe('LinkService', () => {
       });
     });
 
+    describe('URL normalisation (TASK-016)', () => {
+      it('stores and returns the normalised form of the URL', async () => {
+        const result = await service.createLink({ ...input, url: 'https://例え.jp/パス?q=a b' });
+        const stored = repo.create.mock.calls[0]?.[0] as LinkItem;
+        expect(stored.originalUrl).toBe('https://xn--r8jz45g.jp/%E3%83%91%E3%82%B9?q=a%20b');
+        expect(result.originalUrl).toBe(stored.originalUrl);
+      });
+
+      it('rejects a link pointing back at this service', async () => {
+        const err = await catchError(
+          service.createLink({ ...input, url: 'https://sho.rt/abc123' }),
+        );
+        expectAppError(err, 'INVALID_URL', 400);
+        expect(repo.create).not.toHaveBeenCalled();
+      });
+
+      it('rejects a self-link regardless of letter case', async () => {
+        const err = await catchError(service.createLink({ ...input, url: 'HTTPS://SHO.RT/x' }));
+        expectAppError(err, 'INVALID_URL', 400);
+      });
+
+      it('allows other subdomains of the same parent domain', async () => {
+        await expect(
+          service.createLink({ ...input, url: 'https://docs.sho.rt/page' }),
+        ).resolves.toMatchObject({ code: 'abc123' });
+      });
+    });
+
     describe('URL validation', () => {
       it('throws INVALID_URL (400) for an invalid URL', async () => {
         const err = await catchError(service.createLink({ ...input, url: 'javascript:alert(1)' }));

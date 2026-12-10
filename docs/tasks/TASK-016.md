@@ -3,7 +3,7 @@
 **Scenario**: Ambiguous — "Make the links more secure"  
 **Depends On**: TASK-002  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -56,23 +56,23 @@ const RESERVED_WORDS = [
 
 ## Acceptance Criteria
 
-- [ ] All TASK-002 acceptance criteria remain passing (no regression)
-- [ ] `javascript:alert(1)` → `INVALID_URL`
-- [ ] `data:text/html,<script>` → `INVALID_URL`
-- [ ] `file:///etc/passwd` → `INVALID_URL`
-- [ ] `http://169.254.169.254` → `INVALID_URL`
-- [ ] `http://169.254.169.254/latest/meta-data/` → `INVALID_URL`
-- [ ] `http://172.16.0.1` → `INVALID_URL`
-- [ ] `http://172.31.255.255` → `INVALID_URL`
-- [ ] `http://172.15.0.1` → valid (outside RFC1918 range)
-- [ ] `http://172.32.0.1` → valid (outside RFC1918 range)
-- [ ] `validateAlias('api')` → `ALIAS_RESERVED`
-- [ ] `validateAlias('admin')` → `ALIAS_RESERVED`
-- [ ] `validateAlias('../etc')` → `INVALID_ALIAS`
-- [ ] `validateAlias('<script>')` → `INVALID_ALIAS`
-- [ ] `validateAlias('ab')` → `INVALID_ALIAS` (too short)
-- [ ] `validateAlias('my-link')` → valid
-- [ ] No `any` types
+- [x] All TASK-002 acceptance criteria remain passing (no regression)
+- [x] `javascript:alert(1)` → `INVALID_URL`
+- [x] `data:text/html,<script>` → `INVALID_URL`
+- [x] `file:///etc/passwd` → `INVALID_URL`
+- [x] `http://169.254.169.254` → `INVALID_URL`
+- [x] `http://169.254.169.254/latest/meta-data/` → `INVALID_URL`
+- [x] `http://172.16.0.1` → `INVALID_URL`
+- [x] `http://172.31.255.255` → `INVALID_URL`
+- [x] `http://172.15.0.1` → valid (outside RFC1918 range)
+- [x] `http://172.32.0.1` → valid (outside RFC1918 range)
+- [x] `validateAlias('api')` → `ALIAS_RESERVED`
+- [x] `validateAlias('admin')` → `ALIAS_RESERVED`
+- [x] `validateAlias('../etc')` → `INVALID_ALIAS`
+- [x] `validateAlias('<script>')` → `INVALID_ALIAS`
+- [x] `validateAlias('ab')` → `INVALID_ALIAS` (too short)
+- [x] `validateAlias('my-link')` → valid
+- [x] No `any` types
 
 ---
 
