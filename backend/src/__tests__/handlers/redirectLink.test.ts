@@ -202,6 +202,15 @@ describe('GET /:code', () => {
       });
     });
 
+    it('uses the CloudFront viewer IP rather than the client-supplied X-Forwarded-For', async () => {
+      await tracked.request('/abc123', {
+        headers: { ...headers, 'CloudFront-Viewer-Address': '198.51.100.99:51000' },
+      });
+      expect(analytics.recordClick).toHaveBeenCalledWith(
+        expect.objectContaining({ ip: '198.51.100.99' }),
+      );
+    });
+
     it('passes empty strings when the optional headers are absent', async () => {
       await tracked.request('/abc123');
       expect(analytics.recordClick).toHaveBeenCalledWith({

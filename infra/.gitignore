@@ -3,3 +3,4 @@ cdk.out/
 *.js
 !jest.config.js
 !.eslintrc.json
+!test/fixtures/**/*.js

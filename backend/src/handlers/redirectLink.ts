@@ -3,7 +3,7 @@ import type { AnalyticsService } from '../services/AnalyticsService';
 import type { LinkService } from '../services/LinkService';
 import { AppError } from '../types/errors';
 import type { AppEnv } from '../types/hono';
-import { getClientIp } from '../utils/clientIp';
+import { clientIpFromRequest } from '../utils/clientIp';
 import { log } from '../utils/log';
 
 /**
@@ -37,7 +37,7 @@ async function trackClick(
   const requestId = c.get('requestId');
   const input = {
     code,
-    ip: getClientIp(c.req.header('x-forwarded-for')),
+    ip: clientIpFromRequest(c),
     userAgent: c.req.header('user-agent') ?? '',
     referrer: c.req.header('referer') ?? '',
     country: c.req.header('cloudfront-viewer-country') ?? '',

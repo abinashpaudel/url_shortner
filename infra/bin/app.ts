@@ -1,7 +1,9 @@
 #!/usr/bin/env node
+import * as fs from 'fs';
 import * as cdk from 'aws-cdk-lib';
 import { ApiGatewayStack } from '../lib/ApiGatewayStack';
 import { DynamoDbStack } from '../lib/DynamoDbStack';
+import { FRONTEND_DIST, FrontendStack } from '../lib/FrontendStack';
 import { LambdaStack } from '../lib/LambdaStack';
 
 const app = new cdk.App();
@@ -32,9 +34,23 @@ const allowedOrigins = (app.node.tryGetContext('allowedOrigins') as string | und
   .map((o) => o.trim())
   .filter(Boolean) ?? ['http://localhost:5173'];
 
-new ApiGatewayStack(app, 'UrlShortener-Api', {
+const api = new ApiGatewayStack(app, 'UrlShortener-Api', {
   env,
   description: 'URL shortener: HTTP API Gateway',
   fn: compute.fn,
   allowedOrigins,
 });
+
+// The SPA must be built (with its API key) before this stack can be synthesized.
+// scripts/deploy.sh does that; without a build the stack is left out rather than failing synth.
+if (fs.existsSync(`${FRONTEND_DIST}/index.html`)) {
+  new FrontendStack(app, 'UrlShortener-Frontend', {
+    env,
+    description: 'URL shortener: CloudFront distribution and S3 bucket for the SPA',
+    apiDomain: api.apiDomain,
+  });
+} else {
+  console.warn(
+    `Skipping UrlShortener-Frontend: ${FRONTEND_DIST}/index.html not found. Run scripts/deploy.sh.`,
+  );
+}

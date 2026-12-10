@@ -3,7 +3,7 @@
 **Scenario**: Infrastructure  
 **Depends On**: TASK-022  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -56,21 +56,33 @@ Referrer-Policy: strict-origin-when-cross-origin
 
 ---
 
+## Implementation Notes
+
+- **Public URL:** https://d1ulw027cd1sp2.cloudfront.net (distribution `E2FZEXOCK7BPW9`).
+- **One distribution serves the SPA and the API.** The default behavior goes to API Gateway (short codes, `/health`); `/api/*` also goes to the API; `/assets/*`, `/analytics/*` and `/*.*` go to S3. The root `/` is rewritten to `/index.html` by the default root object before behaviors are matched. Codes never contain a dot and SPA files always do.
+- **No custom error responses (deviation).** The spec asked for 404 → `index.html`; on a shared distribution that would also turn the API's 404/410 for unknown or expired links into the homepage. A CloudFront Function rewrites only `/analytics/*` deep links to `/index.html`.
+- **A second CloudFront Function sets `X-Forwarded-Host`** from the viewer Host, so short URLs use the CloudFront domain. It overwrites anything the client sends.
+- **An explicit origin request policy** forwards 9 headers to the API, including `CloudFront-Viewer-Address` (real client IP, now preferred by the backend over `X-Forwarded-For`) and `CloudFront-Viewer-Country`. Host is not forwarded.
+- **Caching:** API behaviors use CachingDisabled. Hashed `/assets/*` are uploaded with `max-age=31536000, immutable`; `index.html`, `favicon.svg`, `robots.txt` with `no-cache`. Each deploy invalidates `/*`.
+- **WAF is not attached** (ASSUMPTIONS.md DI3).
+- **`scripts/deploy.sh`** builds and deploys everything in order, injecting the API key into the frontend build.
+- Verified through CloudFront: `scripts/smoke-test.sh` 15/15; SPA routes `/`, `/index.html`, `/analytics/x` return the app; security headers present; HTTP→HTTPS 301; forged `X-Forwarded-Host`, `X-Forwarded-For` and `CloudFront-Viewer-Country` are ignored.
+
 ## Acceptance Criteria
 
-- [ ] S3 bucket has all public access blocked
-- [ ] CloudFront uses OAC (not OAI — OAC is the current AWS recommendation)
-- [ ] `/api/*` paths route to API Gateway, not S3
-- [ ] `/{code}` paths route to API Gateway, not S3
-- [ ] Default `/*` path routes to S3
-- [ ] `index.html` has `Cache-Control: no-cache` (not 1-year cache)
-- [ ] 404 errors redirect to `index.html` with 200 status (SPA routing)
-- [ ] All security headers present in CloudFront response headers policy
-- [ ] `X-Frame-Options: DENY` prevents clickjacking
-- [ ] HTTPS enforced (HTTP redirected to HTTPS)
-- [ ] WAF Web ACL attached
-- [ ] Distribution domain name exported as CfnOutput
-- [ ] `cdk synth` produces valid CloudFormation
+- [x] S3 bucket has all public access blocked
+- [x] CloudFront uses OAC (not OAI — OAC is the current AWS recommendation)
+- [x] `/api/*` paths route to API Gateway, not S3
+- [x] `/{code}` paths route to API Gateway, not S3
+- [x] Default `/*` path routes to S3
+- [x] `index.html` has `Cache-Control: no-cache` (not 1-year cache)
+- [x] SPA deep links serve `index.html` (via a CloudFront Function, not a 404 mapping; see notes)
+- [x] All security headers present in CloudFront response headers policy
+- [x] `X-Frame-Options: DENY` prevents clickjacking
+- [x] HTTPS enforced (HTTP redirected to HTTPS)
+- [x] ~~WAF Web ACL attached~~ (skipped, ASSUMPTIONS.md DI3)
+- [x] Distribution domain name exported as CfnOutput
+- [x] `cdk synth` produces valid CloudFormation
 
 ---
 

@@ -4,7 +4,7 @@ import { AppError } from '../types/errors';
 import type { AppEnv } from '../types/hono';
 import type { CreateLinkInput } from '../types/link';
 import { resolveBaseUrl } from '../utils/baseUrl';
-import { getClientIp } from '../utils/clientIp';
+import { clientIpFromRequest } from '../utils/clientIp';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -50,7 +50,7 @@ export function createLinkHandler(linkService: LinkService, baseUrl?: string): H
 
     const input = parseBody(body);
     const result = await linkService.createLink(
-      { ...input, creatorIp: getClientIp(c.req.header('x-forwarded-for')) },
+      { ...input, creatorIp: clientIpFromRequest(c) },
       resolveBaseUrl(c, baseUrl),
     );
 

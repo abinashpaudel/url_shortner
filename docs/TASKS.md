@@ -75,7 +75,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 | 21 | CDK: Lambda stack (function, IAM role, env vars) | [TASK-021](tasks/TASK-021.md) | TASK-020 | ✅ |
 | 22 | CDK: API Gateway stack (routes, CORS, throttle, API key) | [TASK-022](tasks/TASK-022.md) | TASK-021 | ✅ |
 | 23 | CDK: WAF stack (managed rules, rate rules) | [TASK-023](tasks/TASK-023.md) | TASK-022 | ⏭️ Skipped (DI3) |
-| 24 | CDK: Frontend stack (S3 + CloudFront + OAC) | [TASK-024](tasks/TASK-024.md) | TASK-022 | ⬜ |
+| 24 | CDK: Frontend stack (S3 + CloudFront + OAC) | [TASK-024](tasks/TASK-024.md) | TASK-022 | ✅ |
 
 ---
 

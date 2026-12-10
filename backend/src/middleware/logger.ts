@@ -1,6 +1,6 @@
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from '../types/hono';
-import { getClientIp } from '../utils/clientIp';
+import { clientIpFromRequest } from '../utils/clientIp';
 import { log } from '../utils/log';
 
 /**
@@ -18,7 +18,7 @@ export const logger: MiddlewareHandler<AppEnv> = async (c, next) => {
     method: c.req.method,
     path: c.req.path,
     userAgent: c.req.header('user-agent') ?? '',
-    ip: getClientIp(c.req.header('x-forwarded-for')),
+    ip: clientIpFromRequest(c),
   });
 
   await next();
