@@ -1,8 +1,10 @@
-import app from '../app';
+import { makeTestApp, mockLinkService, silenceLogs } from './helpers';
 
 describe('app wiring', () => {
+  const app = makeTestApp(mockLinkService());
+
   beforeEach(() => {
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    silenceLogs();
   });
 
   it('applies requestId to successful responses', async () => {
@@ -12,7 +14,7 @@ describe('app wiring', () => {
   });
 
   it('logs request and response events', async () => {
-    const spy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    const spy = silenceLogs();
     await app.request('/health');
     const events = spy.mock.calls.map((c) => (JSON.parse(String(c[0])) as { event: string }).event);
     expect(events).toEqual(['request', 'response']);

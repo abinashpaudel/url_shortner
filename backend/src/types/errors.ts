@@ -1,5 +1,7 @@
 /** Machine-readable error codes returned in API error responses. */
 export type AppErrorCode =
+  | 'INVALID_REQUEST'
+  | 'PAYLOAD_TOO_LARGE'
   | 'INVALID_URL'
   | 'INVALID_ALIAS'
   | 'ALIAS_RESERVED'

@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-006  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -46,16 +46,16 @@ Implement the `createLinkHandler` and wire it to `POST /api/links`. This handler
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/links` with valid body returns `201` with correct JSON shape
-- [ ] Response body contains `code`, `shortUrl`, `originalUrl`, `managementToken`, `createdAt`
-- [ ] `POST /api/links` with no `url` field returns `400`
-- [ ] `POST /api/links` with invalid URL returns `400` with `{ "error": "INVALID_URL" }`
-- [ ] `POST /api/links` with past expiry returns `422`
-- [ ] `POST /api/links` with taken alias returns `409`
-- [ ] Error responses include `requestId` field
-- [ ] `Content-Type: application/json` on all responses
-- [ ] Handler does not contain URL validation logic (delegates to `LinkService`)
-- [ ] No `any` types
+- [x] `POST /api/links` with valid body returns `201` with correct JSON shape
+- [x] Response body contains `code`, `shortUrl`, `originalUrl`, `managementToken`, `createdAt`
+- [x] `POST /api/links` with no `url` field returns `400`
+- [x] `POST /api/links` with invalid URL returns `400` with `{ "error": "INVALID_URL" }`
+- [x] `POST /api/links` with past expiry returns `422`
+- [x] `POST /api/links` with taken alias returns `409`
+- [x] Error responses include `requestId` field
+- [x] `Content-Type: application/json` on all responses
+- [x] Handler does not contain URL validation logic (delegates to `LinkService`)
+- [x] No `any` types
 
 ---
 
