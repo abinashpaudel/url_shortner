@@ -2,7 +2,8 @@
 
 A serverless URL shortener on AWS: custom aliases, link expiry, click analytics, and a React dashboard.
 
-- **Production URL:** see the `PublicUrl` output of the `UrlShortener-Frontend` stack (printed at the end of `scripts/deploy.sh`).
+- **Production URL:** https://d1ulw027cd1sp2.cloudfront.net (the `PublicUrl` output of the `UrlShortener-Frontend` stack printed at the end of `scripts/deploy.sh`)
+- **Engineering summary:** [docs/ENGINEERING_SUMMARY.md](docs/ENGINEERING_SUMMARY.md)
 - **Design docs:** [`docs/`](docs/): [specification](docs/SPECIFICATION.md), [design](docs/DESIGN.md), [threat model](docs/THREAT_MODEL.md), [assumptions and decisions](docs/ASSUMPTIONS.md), [task list](docs/TASKS.md).
 
 ## Architecture

@@ -4,7 +4,7 @@
 **Scenario**: Infrastructure  
 **Depends On**: TASK-022, TASK-023  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ⏭️ Skipped (engineer decision, see ASSUMPTIONS.md DI4)
 
 ---
 

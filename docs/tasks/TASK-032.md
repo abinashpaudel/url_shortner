@@ -4,7 +4,7 @@
 **Scenario**: Ambiguous (Security)  
 **Depends On**: TASK-009, TASK-015, TASK-017  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ⏭️ Skipped (engineer decision, see ASSUMPTIONS.md DI4)
 
 ---
 

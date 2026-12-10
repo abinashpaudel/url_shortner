@@ -94,12 +94,12 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 
 | # | Task | File | Depends On | Status |
 |---|------|------|-----------|--------|
-| 29 | Integration Test: Create and resolve a short link | [TASK-029](tasks/TASK-029.md) | TASK-007, TASK-008 | ⬜ |
-| 30 | Integration Test: Link expiry enforcement | [TASK-030](tasks/TASK-030.md) | TASK-007, TASK-008 | ⬜ |
-| 31 | Integration Test: Analytics recording and aggregation | [TASK-031](tasks/TASK-031.md) | TASK-014, TASK-015 | ⬜ |
-| 32 | Integration Test: Management token — delete and analytics auth | [TASK-032](tasks/TASK-032.md) | TASK-009, TASK-015, TASK-017 | ⬜ |
-| 33 | Integration Test: URL validation and security rules | [TASK-033](tasks/TASK-033.md) | TASK-016 | ⬜ |
-| 34 | Integration Test: Rate limiting behaviour | [TASK-034](tasks/TASK-034.md) | TASK-022, TASK-023 | ⬜ |
+| 29 | Integration Test: Create and resolve a short link | [TASK-029](tasks/TASK-029.md) | TASK-007, TASK-008 | ⏭️ Skipped (DI4) |
+| 30 | Integration Test: Link expiry enforcement | [TASK-030](tasks/TASK-030.md) | TASK-007, TASK-008 | ⏭️ Skipped (DI4) |
+| 31 | Integration Test: Analytics recording and aggregation | [TASK-031](tasks/TASK-031.md) | TASK-014, TASK-015 | ⏭️ Skipped (DI4) |
+| 32 | Integration Test: Management token — delete and analytics auth | [TASK-032](tasks/TASK-032.md) | TASK-009, TASK-015, TASK-017 | ⏭️ Skipped (DI4) |
+| 33 | Integration Test: URL validation and security rules | [TASK-033](tasks/TASK-033.md) | TASK-016 | ⏭️ Skipped (DI4) |
+| 34 | Integration Test: Rate limiting behaviour | [TASK-034](tasks/TASK-034.md) | TASK-022, TASK-023 | ⏭️ Skipped (DI4) |
 
 ---
 
@@ -107,7 +107,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 
 | # | Task | File | Depends On | Status |
 |---|------|------|-----------|--------|
-| 35 | Write Final Engineering Summary | [TASK-035](tasks/TASK-035.md) | All above | ⬜ |
+| 35 | Write Final Engineering Summary | [TASK-035](tasks/TASK-035.md) | All above | ✅ |
 
 ---
 

@@ -4,7 +4,7 @@
 **Scenario**: Brownfield  
 **Depends On**: TASK-014, TASK-015  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ⏭️ Skipped (engineer decision, see ASSUMPTIONS.md DI4)
 
 ---
 

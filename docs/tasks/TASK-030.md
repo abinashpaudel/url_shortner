@@ -4,7 +4,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-007, TASK-008  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ⏭️ Skipped (engineer decision, see ASSUMPTIONS.md DI4)
 
 ---
 
