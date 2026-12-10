@@ -3,7 +3,7 @@
 **Scenario**: Brownfield  
 **Depends On**: TASK-012  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -70,18 +70,18 @@ interface AggregatedAnalytics {
 
 ## Acceptance Criteria
 
-- [ ] `recordClick` hashes the IP before storing (never stores raw IP)
-- [ ] `recordClick` parses device type from User-Agent
-- [ ] `recordClick` constructs correct `pk` and `sk` values
-- [ ] `getAggregatedAnalytics` returns correct `totalClicks` count
-- [ ] `getAggregatedAnalytics` returns correct `uniqueVisitors` (distinct IP hashes)
-- [ ] `clicksByDay` is sorted chronologically ascending
-- [ ] `topReferrers` limited to top 10, sorted by count descending
-- [ ] `topCountries` limited to top 10, sorted by count descending
-- [ ] `deviceBreakdown` has all four device type keys (zero if none)
-- [ ] Empty referrer stored and displayed as `'direct'`
-- [ ] No raw IP addresses anywhere in the output
-- [ ] No `any` types
+- [x] `recordClick` hashes the IP before storing (never stores raw IP)
+- [x] `recordClick` parses device type from User-Agent
+- [x] `recordClick` constructs correct `pk` and `sk` values
+- [x] `getAggregatedAnalytics` returns correct `totalClicks` count
+- [x] `getAggregatedAnalytics` returns correct `uniqueVisitors` (distinct IP hashes)
+- [x] `clicksByDay` is sorted chronologically ascending
+- [x] `topReferrers` limited to top 10, sorted by count descending
+- [x] `topCountries` limited to top 10, sorted by count descending
+- [x] `deviceBreakdown` has all four device type keys (zero if none)
+- [x] Empty referrer stored and displayed as `'direct'`
+- [x] No raw IP addresses anywhere in the output
+- [x] No `any` types
 
 ---
 
