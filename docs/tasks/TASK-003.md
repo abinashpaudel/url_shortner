@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 1 hour  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -30,13 +30,13 @@ export function generateCode(): string
 
 ## Acceptance Criteria
 
-- [ ] Returns a string of exactly 6 characters
-- [ ] All characters are in `[a-zA-Z0-9]`
-- [ ] Uses `crypto.randomBytes`, not `Math.random()`
-- [ ] Two consecutive calls return different values (probabilistic — test with 1000 calls, assert all unique)
-- [ ] Function is synchronous
-- [ ] No `any` types
-- [ ] Exported correctly from `codeGenerator.ts`
+- [x] Returns a string of exactly 6 characters
+- [x] All characters are in `[a-zA-Z0-9]`
+- [x] Uses `crypto.randomBytes`, not `Math.random()`
+- [x] Two consecutive calls return different values (probabilistic — test with 1000 calls, assert all unique)
+- [x] Function is synchronous
+- [x] No `any` types
+- [x] Exported correctly from `codeGenerator.ts`
 
 ---
 

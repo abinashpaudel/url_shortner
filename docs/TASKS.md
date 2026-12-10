@@ -28,7 +28,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 |---|------|------|-----------|--------|
 | 1 | Scaffold backend project (Hono + Lambda adapter) | [TASK-001](tasks/TASK-001.md) | — | ✅ |
 | 2 | Implement URL validation service | [TASK-002](tasks/TASK-002.md) | TASK-001 | ✅ |
-| 3 | Implement short code generator | [TASK-003](tasks/TASK-003.md) | TASK-001 | ⬜ |
+| 3 | Implement short code generator | [TASK-003](tasks/TASK-003.md) | TASK-001 | ✅ |
 | 4 | Implement management token generator | [TASK-004](tasks/TASK-004.md) | TASK-001 | ⬜ |
 | 5 | Implement DynamoDB LinkRepository | [TASK-005](tasks/TASK-005.md) | TASK-001 | ⬜ |
 | 6 | Implement LinkService (create + resolve + delete) | [TASK-006](tasks/TASK-006.md) | TASK-002, TASK-003, TASK-004, TASK-005 | ⬜ |
