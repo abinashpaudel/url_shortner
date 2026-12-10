@@ -3,7 +3,7 @@
 **Scenario**: Frontend  
 **Depends On**: TASK-025  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -54,19 +54,26 @@ getAnalytics(code: string, managementToken: string): Promise<AnalyticsResponse>
 
 ---
 
+## Implementation Notes
+
+- Tests mock `fetch` directly with `vi.stubGlobal` (`src/test/fetchMock.ts`) instead of adding Mock Service Worker; the client has a single `fetch` call, so a request recorder covers every case.
+- `Content-Type: application/json` is sent only when there is a body.
+- Errors that are not the API's envelope (API Gateway's own 404/429, HTML from a gateway, network failures) still become a typed `ApiError` (`HTTP_<status>` or `NETWORK_ERROR`).
+- `describeError()` turns any error into user-facing text; validation messages from the API are shown as written.
+
 ## Acceptance Criteria
 
-- [ ] All types in `src/types/` match API contract in `SPECIFICATION.md` exactly
-- [ ] `ApiError` class exported and used consistently
-- [ ] `x-api-key` header attached to all requests automatically
-- [ ] `x-management-token` header attached only when `managementToken` is provided
-- [ ] `createLink` returns typed `CreateLinkResponse`
-- [ ] `getAnalytics` returns typed `AnalyticsResponse`
-- [ ] `deleteLink` returns `void` on success
-- [ ] All three TanStack Query hooks exported from `src/hooks/`
-- [ ] `useAnalytics` does not fire when code or token are empty strings
-- [ ] No `any` types
-- [ ] No direct `fetch` calls outside of `client.ts`
+- [x] All types in `src/types/` match API contract in `SPECIFICATION.md` exactly
+- [x] `ApiError` class exported and used consistently
+- [x] `x-api-key` header attached to all requests automatically
+- [x] `x-management-token` header attached only when `managementToken` is provided
+- [x] `createLink` returns typed `CreateLinkResponse`
+- [x] `getAnalytics` returns typed `AnalyticsResponse`
+- [x] `deleteLink` returns `void` on success
+- [x] All three TanStack Query hooks exported from `src/hooks/`
+- [x] `useAnalytics` does not fire when code or token are empty strings
+- [x] No `any` types
+- [x] No direct `fetch` calls outside of `client.ts`
 
 ---
 
