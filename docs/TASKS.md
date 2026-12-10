@@ -17,6 +17,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 | 🔄 | In progress |
 | ✅ | Complete |
 | 🚫 | Blocked |
+| ⏭️ | Skipped by engineer decision |
 
 ---
 
@@ -73,7 +74,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 | 20 | CDK: DynamoDB stack (both tables, GSI, TTL) | [TASK-020](tasks/TASK-020.md) | — | ✅ |
 | 21 | CDK: Lambda stack (function, IAM role, env vars) | [TASK-021](tasks/TASK-021.md) | TASK-020 | ✅ |
 | 22 | CDK: API Gateway stack (routes, CORS, throttle, API key) | [TASK-022](tasks/TASK-022.md) | TASK-021 | ✅ |
-| 23 | CDK: WAF stack (managed rules, rate rules) | [TASK-023](tasks/TASK-023.md) | TASK-022 | ⬜ |
+| 23 | CDK: WAF stack (managed rules, rate rules) | [TASK-023](tasks/TASK-023.md) | TASK-022 | ⏭️ Skipped (DI3) |
 | 24 | CDK: Frontend stack (S3 + CloudFront + OAC) | [TASK-024](tasks/TASK-024.md) | TASK-022 | ⬜ |
 
 ---
@@ -82,7 +83,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 
 | # | Task | File | Depends On | Status |
 |---|------|------|-----------|--------|
-| 25 | Scaffold React frontend (Vite + TypeScript + Tailwind) | [TASK-025](tasks/TASK-025.md) | — | ⬜ |
+| 25 | Scaffold React frontend (Vite + TypeScript + Tailwind) | [TASK-025](tasks/TASK-025.md) | — | ✅ |
 | 26 | Implement typed API client | [TASK-026](tasks/TASK-026.md) | TASK-025 | ⬜ |
 | 27 | Implement ShortenForm and ResultCard (Home page) | [TASK-027](tasks/TASK-027.md) | TASK-026 | ⬜ |
 | 28 | Implement Analytics Dashboard page | [TASK-028](tasks/TASK-028.md) | TASK-026 | ⬜ |

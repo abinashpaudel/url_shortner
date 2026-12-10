@@ -532,6 +532,7 @@ The following risks are **accepted** after mitigations — meaning they remain b
 | Analytics inflation from distributed bots | Bot filtering is best-effort (UA-based); full prevention requires CAPTCHA | Engineer |
 | Management token lost = no recovery | By design for anonymous use; user warned at creation | Product Decision |
 | DynamoDB TTL lag (up to 48h) | Lambda checks expiry at redirect time — belt-and-suspenders already in place | Engineer |
+| **No WAF** (skipped, ASSUMPTIONS.md DI3): no per-IP rate limits and no managed edge rules, so TM-001, TM-003, TM-009 and TM-010 lose their WAF mitigations | Only API Gateway throttling (500 burst / 100 rps for the whole API) limits floods; one client can consume that budget. Add the WAF before real traffic. | Engineer |
 | Lambda cold start latency spike | arm64 reduces it; provisioned concurrency available if needed | Engineer |
 | Unsalted IP hashes can be reversed by brute force over the IPv4 space | Open decision: switch `hashIp` to HMAC-SHA-256 with a secret in SSM or Secrets Manager. Small code change plus one secret. | Engineer |
 | Hostnames that resolve to private IPs via DNS are accepted (only literal IPs are blocked) | The service never fetches URLs, so there is no SSRF; impact is limited to a visitor's own browser. DNS checks at creation can be bypassed by rebinding. | Engineer |

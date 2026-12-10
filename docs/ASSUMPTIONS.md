@@ -102,7 +102,8 @@ the rationale, and any alternatives considered.
 | # | Decision | Rationale | Decided by |
 |---|----------|-----------|------------|
 | DI1 | **Keep unsalted SHA-256 for IP hashing** (no HMAC key) | Engineer's call after review. Known limitation: IPv4 hashes can be reversed by brute force; recorded as a residual risk in THREAT_MODEL.md (TM-008). | Engineer (after Group C review) |
-| DI2 | **Leave API Gateway's default `execute-api` URL enabled** for now | Engineer's call. Known limitation: callers using that URL bypass CloudFront and the WAF; API Gateway throttling still applies. | Engineer (after Group C review) |
+| DI2 | **Leave API Gateway's default `execute-api` URL enabled** for now | Engineer's call. Known limitation: callers using that URL bypass CloudFront; API Gateway throttling still applies. | Engineer (after Group C review) |
+| DI3 | **Skip AWS WAF (TASK-023) for now** | Engineer's call: avoids ~$9/month in fixed fees for the prototype. Consequences: no per-IP rate limits (R1, R2 are not enforced), no AWS managed rule groups at the edge. Remaining controls: API Gateway throttling (500 burst / 100 per second, account-wide for this API), application input validation, API key on write endpoints. Can be added later without code changes (WafStack + `webAclId` on the distribution). | Engineer (before TASK-024) |
 
 ---
 
