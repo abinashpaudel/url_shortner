@@ -1,4 +1,5 @@
-import { generateToken, hashToken } from '../../utils/tokenGenerator';
+import crypto from 'crypto';
+import { generateToken, hashToken, verifyToken } from '../../utils/tokenGenerator';
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -62,5 +63,46 @@ describe('hashToken', () => {
     const token = generateToken();
     expect(hashToken(token)).not.toBe(token);
     expect(hashToken(token)).not.toContain(token);
+  });
+});
+
+describe('verifyToken', () => {
+  it('returns true when the presented token hashes to the stored hash', () => {
+    const token = generateToken();
+    expect(verifyToken(token, hashToken(token))).toBe(true);
+  });
+
+  it('returns false for a wrong token', () => {
+    expect(verifyToken(generateToken(), hashToken(generateToken()))).toBe(false);
+  });
+
+  it('returns false for an empty token', () => {
+    expect(verifyToken('', hashToken(generateToken()))).toBe(false);
+  });
+
+  it('returns false when one character of the stored hash is changed', () => {
+    const token = generateToken();
+    const hash = hashToken(token);
+    const tampered = (hash[0] === 'a' ? 'b' : 'a') + hash.slice(1);
+    expect(verifyToken(token, tampered)).toBe(false);
+  });
+
+  it('returns false for a malformed or wrong-length stored hash', () => {
+    const token = generateToken();
+    expect(verifyToken(token, '')).toBe(false);
+    expect(verifyToken(token, 'zz')).toBe(false);
+    expect(verifyToken(token, hashToken(token).slice(0, 62))).toBe(false);
+  });
+
+  it('does not accept the raw token in place of its hash', () => {
+    const token = generateToken();
+    expect(verifyToken(token, token)).toBe(false);
+  });
+
+  it('compares with crypto.timingSafeEqual', () => {
+    const spy = jest.spyOn(crypto, 'timingSafeEqual');
+    const token = generateToken();
+    verifyToken(token, hashToken(token));
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });

@@ -14,3 +14,26 @@ export interface LinkItem {
   creatorIpHash: string;
   isCustomAlias: boolean;
 }
+
+export interface CreateLinkInput {
+  url: string;
+  customAlias?: string;
+  /** ISO 8601 timestamp from the request. */
+  expiresAt?: string;
+  /** Raw client IP. Hashed before it is stored. */
+  creatorIp: string;
+}
+
+export interface CreateLinkResult {
+  code: string;
+  shortUrl: string;
+  originalUrl: string;
+  /** ISO 8601. Present only when the link expires. */
+  expiresAt?: string;
+  /** Raw management token. Returned once to the caller and never stored. */
+  managementToken: string;
+  createdAt: string;
+}
+
+export type ResolveResult =
+  { found: true; originalUrl: string } | { found: false; reason: 'NOT_FOUND' | 'EXPIRED' };

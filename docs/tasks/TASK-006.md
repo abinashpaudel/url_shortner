@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-002, TASK-003, TASK-004, TASK-005  
 **Estimated Effort**: 3 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -71,21 +71,21 @@ type ResolveResult =
 
 ## Acceptance Criteria
 
-- [ ] `createLink` with valid URL returns a `CreateLinkResult` with all fields populated
-- [ ] `createLink` with invalid URL throws `AppError` with code `'INVALID_URL'`
-- [ ] `createLink` with invalid alias throws `AppError` with code `'INVALID_ALIAS'`
-- [ ] `createLink` with reserved alias throws `AppError` with code `'ALIAS_RESERVED'`
-- [ ] `createLink` with past expiry throws `AppError` with code `'EXPIRY_IN_PAST'`
-- [ ] `createLink` with taken custom alias throws `AppError` with code `'ALIAS_TAKEN'`
-- [ ] `createLink` retries random code generation up to 3 times on collision, then throws `'CODE_COLLISION'`
-- [ ] `resolveLink` returns `NOT_FOUND` for unknown codes
-- [ ] `resolveLink` returns `EXPIRED` for a code with past `expiresAt`
-- [ ] `resolveLink` returns `{ found: true }` for a valid, non-expired code
-- [ ] `deleteLink` with correct token calls `LinkRepository.delete`
-- [ ] `deleteLink` with wrong token throws `AppError` with code `'UNAUTHORIZED'`
-- [ ] `deleteLink` for unknown code throws `AppError` with code `'NOT_FOUND'`
-- [ ] Raw management token is returned in `CreateLinkResult` but NOT stored in DynamoDB (hash is stored)
-- [ ] No `any` types
+- [x] `createLink` with valid URL returns a `CreateLinkResult` with all fields populated
+- [x] `createLink` with invalid URL throws `AppError` with code `'INVALID_URL'`
+- [x] `createLink` with invalid alias throws `AppError` with code `'INVALID_ALIAS'`
+- [x] `createLink` with reserved alias throws `AppError` with code `'ALIAS_RESERVED'`
+- [x] `createLink` with past expiry throws `AppError` with code `'EXPIRY_IN_PAST'`
+- [x] `createLink` with taken custom alias throws `AppError` with code `'ALIAS_TAKEN'`
+- [x] `createLink` retries random code generation up to 3 times on collision, then throws `'CODE_COLLISION'`
+- [x] `resolveLink` returns `NOT_FOUND` for unknown codes
+- [x] `resolveLink` returns `EXPIRED` for a code with past `expiresAt`
+- [x] `resolveLink` returns `{ found: true }` for a valid, non-expired code
+- [x] `deleteLink` with correct token calls `LinkRepository.delete`
+- [x] `deleteLink` with wrong token throws `AppError` with code `'UNAUTHORIZED'`
+- [x] `deleteLink` for unknown code throws `AppError` with code `'NOT_FOUND'`
+- [x] Raw management token is returned in `CreateLinkResult` but NOT stored in DynamoDB (hash is stored)
+- [x] No `any` types
 
 ---
 

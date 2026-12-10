@@ -31,7 +31,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 | 3 | Implement short code generator | [TASK-003](tasks/TASK-003.md) | TASK-001 | ✅ |
 | 4 | Implement management token generator | [TASK-004](tasks/TASK-004.md) | TASK-001 | ✅ |
 | 5 | Implement DynamoDB LinkRepository | [TASK-005](tasks/TASK-005.md) | TASK-001 | ✅ |
-| 6 | Implement LinkService (create + resolve + delete) | [TASK-006](tasks/TASK-006.md) | TASK-002, TASK-003, TASK-004, TASK-005 | ⬜ |
+| 6 | Implement LinkService (create + resolve + delete) | [TASK-006](tasks/TASK-006.md) | TASK-002, TASK-003, TASK-004, TASK-005 | ✅ |
 | 7 | Implement POST /api/links handler | [TASK-007](tasks/TASK-007.md) | TASK-006 | ⬜ |
 | 8 | Implement GET /{code} redirect handler | [TASK-008](tasks/TASK-008.md) | TASK-006 | ⬜ |
 | 9 | Implement DELETE /api/links/{code} handler | [TASK-009](tasks/TASK-009.md) | TASK-006 | ⬜ |

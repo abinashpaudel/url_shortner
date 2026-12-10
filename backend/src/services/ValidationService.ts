@@ -3,9 +3,10 @@
  * Pure functions: no I/O, never throw.
  */
 
-export type ValidationResult =
-  | { valid: true }
-  | { valid: false; error: 'INVALID_URL'; message: string };
+export type ValidationResult<E extends string = 'INVALID_URL'> =
+  { valid: true } | { valid: false; error: E; message: string };
+
+export type AliasValidationResult = ValidationResult<'INVALID_ALIAS' | 'ALIAS_RESERVED'>;
 
 export const MAX_URL_LENGTH = 2048;
 
@@ -94,4 +95,48 @@ export function validateUrl(input: unknown): ValidationResult {
     // Defensive: this function must never throw.
     return invalid('URL could not be validated.');
   }
+}
+
+/** Aliases that would collide with system routes or common conventions. Compared case-insensitively. */
+export const RESERVED_ALIASES: readonly string[] = [
+  'api', // system route prefix
+  'health', // health check endpoint
+  'static', // static asset path
+  'dashboard', // frontend route
+  'admin', // administrative connotation
+  'login', // future auth route
+  'logout', // future auth route
+  'favicon.ico', // browsers request this automatically
+  'robots.txt', // crawler standard
+  'sitemap.xml', // SEO standard
+  'www', // subdomain confusion
+  'mail', // common subdomain
+  'ftp', // common subdomain
+];
+
+const ALIAS_PATTERN = /^[a-zA-Z0-9_-]{3,50}$/;
+
+export function isReservedAlias(alias: string): boolean {
+  return RESERVED_ALIASES.includes(alias.toLowerCase());
+}
+
+/**
+ * Validates a custom alias: 3-50 characters from [a-zA-Z0-9_-] and not reserved.
+ * Reserved words are checked first so "favicon.ico" reports ALIAS_RESERVED, not INVALID_ALIAS.
+ */
+export function validateAlias(input: unknown): AliasValidationResult {
+  if (typeof input !== 'string') {
+    return { valid: false, error: 'INVALID_ALIAS', message: 'Alias must be a string.' };
+  }
+  if (isReservedAlias(input)) {
+    return { valid: false, error: 'ALIAS_RESERVED', message: 'This alias is reserved.' };
+  }
+  if (!ALIAS_PATTERN.test(input)) {
+    return {
+      valid: false,
+      error: 'INVALID_ALIAS',
+      message: 'Alias must be 3-50 characters: letters, numbers, hyphen or underscore.',
+    };
+  }
+  return { valid: true };
 }

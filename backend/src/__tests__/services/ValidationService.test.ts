@@ -1,4 +1,9 @@
-import { validateUrl, MAX_URL_LENGTH } from '../../services/ValidationService';
+import {
+  validateUrl,
+  validateAlias,
+  MAX_URL_LENGTH,
+  RESERVED_ALIASES,
+} from '../../services/ValidationService';
 
 function urlOfLength(length: number): string {
   const prefix = 'https://example.com/';
@@ -124,5 +129,51 @@ describe('validateUrl', () => {
       expect(() => validateUrl(input)).not.toThrow();
       expect(validateUrl(input).valid).toBe(false);
     });
+  });
+});
+
+describe('validateAlias', () => {
+  it.each(['my-link', 'MyLink123', 'my_link', 'ABC', 'a-b-c-1-2-3', 'a'.repeat(50)])(
+    'accepts %s',
+    (alias) => {
+      expect(validateAlias(alias)).toEqual({ valid: true });
+    },
+  );
+
+  it.each([
+    ['too short (2)', 'ab'],
+    ['too long (51)', 'a'.repeat(51)],
+    ['empty', ''],
+    ['path traversal', '../admin'],
+    ['xss', '<script>alert(1)</script>'],
+    ['sql-like', "' OR 1=1--"],
+    ['spaces', 'my link'],
+    ['url-encoded slash', '%2F%2Finjection'],
+    ['null byte', 'abc\0def'],
+  ])('rejects %s as INVALID_ALIAS', (_label, alias) => {
+    expect(validateAlias(alias)).toMatchObject({ valid: false, error: 'INVALID_ALIAS' });
+  });
+
+  it.each([null, undefined, 42, {}, []])('rejects non-string %p without throwing', (input) => {
+    expect(validateAlias(input)).toMatchObject({ valid: false, error: 'INVALID_ALIAS' });
+  });
+
+  it('rejects every reserved alias with ALIAS_RESERVED, in any case', () => {
+    for (const word of RESERVED_ALIASES) {
+      expect(validateAlias(word)).toMatchObject({ valid: false, error: 'ALIAS_RESERVED' });
+      expect(validateAlias(word.toUpperCase())).toMatchObject({
+        valid: false,
+        error: 'ALIAS_RESERVED',
+      });
+    }
+  });
+
+  it('allows words that merely contain a reserved word', () => {
+    expect(validateAlias('myapi')).toEqual({ valid: true });
+    expect(validateAlias('admin-panel')).toEqual({ valid: true });
+  });
+
+  it('exports at least 10 reserved aliases', () => {
+    expect(RESERVED_ALIASES.length).toBeGreaterThanOrEqual(10);
   });
 });
