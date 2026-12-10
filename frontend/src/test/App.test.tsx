@@ -24,9 +24,9 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: /shorten a link/i })).toBeInTheDocument();
   });
 
-  it('renders the analytics page at /analytics/:code', () => {
+  it('renders the analytics page at /analytics/:code (lazy-loaded)', async () => {
     renderAt('/analytics/abc123');
-    expect(screen.getByRole('heading', { name: /analytics for abc123/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /analytics for abc123/i })).toBeInTheDocument();
   });
 
   it('shows the app header on every page', () => {
