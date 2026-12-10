@@ -1,10 +1,33 @@
-# url_shortner
+# Shortly: a URL shortener with click analytics
 
-A serverless URL shortener on AWS: custom aliases, link expiry, click analytics, and a React dashboard.
+Paste a long link, get a short one, and see who clicks it: by day, referrer, device and country. No sign-up needed.
 
-- **Production URL:** https://d1ulw027cd1sp2.cloudfront.net (the `PublicUrl` output of the `UrlShortener-Frontend` stack printed at the end of `scripts/deploy.sh`)
-- **Engineering summary:** [docs/ENGINEERING_SUMMARY.md](docs/ENGINEERING_SUMMARY.md)
-- **Design docs:** [`docs/`](docs/): [specification](docs/SPECIFICATION.md), [design](docs/DESIGN.md), [threat model](docs/THREAT_MODEL.md), [assumptions and decisions](docs/ASSUMPTIONS.md), [task list](docs/TASKS.md).
+## 👉 Try it: **[d1ulw027cd1sp2.cloudfront.net](https://d1ulw027cd1sp2.cloudfront.net)**
+
+A one-minute walkthrough:
+
+1. **Shorten a link.** Paste any `https://` URL. Optionally choose your own alias (for example `my-launch`) or an expiry date.
+2. **Save the management token** shown with your short link. It is displayed only once, and you need it to see analytics or delete the link.
+3. **Open the short link** a few times, ideally from a phone and from a different browser.
+4. **Click "View analytics"** to see total clicks, unique visitors, clicks per day, top referrers, devices and countries.
+5. **Delete the link** from the bottom of the dashboard. The short link stops working immediately.
+
+To come back later, paste the short link into **"Already have a short link?"** on the home page and enter your token.
+
+| Feature | Details |
+|---|---|
+| Custom aliases | 3–50 characters; system words such as `api` or `admin` are reserved |
+| Expiry | Expired links return `410 Gone` |
+| Analytics | Clicks, unique visitors, by day, referrer, device type and country |
+| Ownership without accounts | A one-time management token; only its hash is stored |
+| Safety checks | Rejects `javascript:`, private and cloud-metadata addresses, and `user@host` phishing URLs |
+| Privacy | Visitor IPs are hashed and referrers reduced to their site before storage |
+
+**Built with:** AWS CloudFront, API Gateway, Lambda (Node.js 24, TypeScript, Hono), DynamoDB, React 19, and AWS CDK.
+
+**Read more:** [Engineering summary](docs/ENGINEERING_SUMMARY.md) (what was built, decisions, risks, how AI was used) · [Specification](docs/SPECIFICATION.md) · [Design](docs/DESIGN.md) · [Threat model](docs/THREAT_MODEL.md) · [Assumptions and decisions](docs/ASSUMPTIONS.md) · [Task list](docs/TASKS.md)
+
+> This is a prototype. There are no per-user rate limits yet, so please don't load-test the public URL. See [Known limitations](#known-limitations).
 
 ## Architecture
 
@@ -72,7 +95,7 @@ cd frontend && npm test               # component and API-client tests
 cd infra    && npm test               # CDK assertions on every stack
 
 # End-to-end against a deployment
-export BASE=https://<your-cloudfront-domain>
+export BASE=https://d1ulw027cd1sp2.cloudfront.net
 export API_KEY=$(aws secretsmanager get-secret-value --secret-id url-shortener/api-key \
   --query SecretString --output text)
 scripts/smoke-test.sh
