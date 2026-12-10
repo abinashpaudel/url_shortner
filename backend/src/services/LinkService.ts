@@ -4,7 +4,12 @@ import type { CreateLinkInput, CreateLinkResult, LinkItem, ResolveResult } from 
 import { generateCode } from '../utils/codeGenerator';
 import { hashIp } from '../utils/hashIp';
 import { generateToken, hashToken, verifyToken } from '../utils/tokenGenerator';
-import { isReservedAlias, validateAlias, validateUrl } from './ValidationService';
+import {
+  isReservedAlias,
+  isValidCodeFormat,
+  validateAlias,
+  validateUrl,
+} from './ValidationService';
 
 const MAX_CODE_ATTEMPTS = 3;
 
@@ -81,6 +86,10 @@ export class LinkService {
    * Expiry is checked here as well as by DynamoDB TTL, because TTL deletion can lag by up to 48 hours.
    */
   async resolveLink(code: string): Promise<ResolveResult> {
+    // Stored codes always match this format, so anything else (favicon.ico, junk, oversized
+    // paths) is a guaranteed miss and does not need a database read.
+    if (!isValidCodeFormat(code)) return { found: false, reason: 'NOT_FOUND' };
+
     const item = await this.repository.getByCode(code);
     if (!item) return { found: false, reason: 'NOT_FOUND' };
 

@@ -311,6 +311,17 @@ describe('LinkService', () => {
       expect(repo.getByCode).toHaveBeenCalledWith('abc123');
     });
 
+    it.each(['favicon.ico', '..', 'ab', 'a'.repeat(51), 'a b', ''])(
+      'returns NOT_FOUND for the impossible code %p without querying the database',
+      async (code) => {
+        await expect(service.resolveLink(code)).resolves.toEqual({
+          found: false,
+          reason: 'NOT_FOUND',
+        });
+        expect(repo.getByCode).not.toHaveBeenCalled();
+      },
+    );
+
     it('returns NOT_FOUND when the repository returns null', async () => {
       repo.getByCode.mockResolvedValue(null);
       await expect(service.resolveLink('nope')).resolves.toEqual({

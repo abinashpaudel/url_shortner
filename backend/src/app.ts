@@ -5,6 +5,7 @@ import { logger } from './middleware/logger';
 import { requestId } from './middleware/requestId';
 import health from './routes/health';
 import { linksRoutes } from './routes/links';
+import { redirectRoutes } from './routes/redirect';
 import type { AppEnv } from './types/hono';
 
 export function createApp(services: Services): Hono<AppEnv> {
@@ -16,6 +17,8 @@ export function createApp(services: Services): Hono<AppEnv> {
 
   app.route('/', health);
   app.route('/', linksRoutes(services.linkService));
+  // Must stay last: '/:code' would otherwise shadow fixed single-segment routes.
+  app.route('/', redirectRoutes(services.linkService));
 
   app.onError(errorHandler);
   app.notFound(notFoundHandler);

@@ -1,6 +1,7 @@
 import {
   validateUrl,
   validateAlias,
+  isValidCodeFormat,
   MAX_URL_LENGTH,
   RESERVED_ALIASES,
 } from '../../services/ValidationService';
@@ -81,6 +82,23 @@ describe('validateUrl', () => {
     });
   });
 
+  describe('control characters', () => {
+    it.each([
+      ['newline', 'https://example.com/a\nb'],
+      ['carriage return', 'https://example.com/a\rb'],
+      ['tab', 'https://exam\tple.com'],
+      ['CRLF header injection attempt', 'https://example.com/\r\nSet-Cookie: x=1'],
+      ['null byte', 'https://example.com/a\0b'],
+      ['DEL', 'https://example.com/a\u007fb'],
+    ])('rejects a URL containing %s', (_label, url) => {
+      expect(validateUrl(url)).toMatchObject({ valid: false, error: 'INVALID_URL' });
+    });
+
+    it('still accepts percent-encoded control characters', () => {
+      expect(validateUrl('https://example.com/a%0Ab')).toEqual({ valid: true });
+    });
+  });
+
   describe('malformed input', () => {
     it.each([
       ['empty string', ''],
@@ -130,6 +148,19 @@ describe('validateUrl', () => {
       expect(validateUrl(input).valid).toBe(false);
     });
   });
+});
+
+describe('isValidCodeFormat', () => {
+  it.each(['abc', 'abc123', 'My_Link-1', 'a'.repeat(50)])('accepts %s', (code) => {
+    expect(isValidCodeFormat(code)).toBe(true);
+  });
+
+  it.each(['', 'ab', 'a'.repeat(51), 'favicon.ico', '..', 'a b', 'a/b', '%2e%2e', 'abc\0'])(
+    'rejects %p',
+    (code) => {
+      expect(isValidCodeFormat(code)).toBe(false);
+    },
+  );
 });
 
 describe('validateAlias', () => {

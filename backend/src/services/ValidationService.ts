@@ -12,6 +12,12 @@ export const MAX_URL_LENGTH = 2048;
 
 const ALLOWED_PROTOCOLS = new Set(['http:', 'https:']);
 
+// ASCII control characters (includes tab, CR and LF). The URL parser silently strips some of
+// these, so a URL containing them would pass parsing but be stored, and later sent in a
+// Location header, with the raw characters still in it.
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
+
 function invalid(message: string): ValidationResult {
   return { valid: false, error: 'INVALID_URL', message };
 }
@@ -72,6 +78,9 @@ export function validateUrl(input: unknown): ValidationResult {
     if (input.length > MAX_URL_LENGTH) {
       return invalid(`URL must not exceed ${MAX_URL_LENGTH} characters.`);
     }
+    if (CONTROL_CHARACTERS.test(input)) {
+      return invalid('URL must not contain control characters.');
+    }
 
     let parsed: URL;
     try {
@@ -115,6 +124,11 @@ export const RESERVED_ALIASES: readonly string[] = [
 ];
 
 const ALIAS_PATTERN = /^[a-zA-Z0-9_-]{3,50}$/;
+
+/** True if the string could be a stored code (random code or alias). Anything else cannot exist. */
+export function isValidCodeFormat(code: string): boolean {
+  return ALIAS_PATTERN.test(code);
+}
 
 export function isReservedAlias(alias: string): boolean {
   return RESERVED_ALIASES.includes(alias.toLowerCase());

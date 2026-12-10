@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-006  
 **Estimated Effort**: 1.5 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -32,15 +32,15 @@ Implement the redirect handler — the most latency-sensitive and highest-traffi
 
 ## Acceptance Criteria
 
-- [ ] `GET /{validCode}` returns `302` with `Location: {originalUrl}`
-- [ ] `302` response includes `Cache-Control: no-store`
-- [ ] `GET /{unknownCode}` returns `404` with JSON error body
-- [ ] `GET /{expiredCode}` returns `410` with JSON error body
-- [ ] Status is `302` not `301`
-- [ ] `Location` header is the exact original URL including query string and fragment
-- [ ] Error responses include `requestId`
-- [ ] No business logic in handler — only delegates to `LinkService`
-- [ ] No `any` types
+- [x] `GET /{validCode}` returns `302` with `Location: {originalUrl}`
+- [x] `302` response includes `Cache-Control: no-store`
+- [x] `GET /{unknownCode}` returns `404` with JSON error body
+- [x] `GET /{expiredCode}` returns `410` with JSON error body
+- [x] Status is `302` not `301`
+- [x] `Location` header is the exact original URL including query string and fragment
+- [x] Error responses include `requestId`
+- [x] No business logic in handler — only delegates to `LinkService`
+- [x] No `any` types
 
 ---
 
