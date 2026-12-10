@@ -3,7 +3,7 @@
 **Scenario**: Infrastructure  
 **Depends On**: —  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -48,16 +48,16 @@ Create the AWS CDK stack that provisions both DynamoDB tables. This is the found
 
 ## Acceptance Criteria
 
-- [ ] Both tables provisioned with correct key schemas
-- [ ] `url-links` has TTL enabled on `expiresAt`
-- [ ] `url-analytics` has GSI `code-timestamp-index`
-- [ ] Both tables have PAY_PER_REQUEST billing (no provisioned capacity)
-- [ ] Both tables have SSE enabled
-- [ ] Both tables have PITR enabled
-- [ ] Both tables have `RemovalPolicy.RETAIN`
-- [ ] Table names and ARNs exported as CfnOutput
-- [ ] `cdk synth` produces valid CloudFormation with no errors
-- [ ] No hardcoded ARNs or account IDs
+- [x] Both tables provisioned with correct key schemas
+- [x] `url-links` has TTL enabled on `expiresAt`
+- [x] `url-analytics` has GSI `code-timestamp-index`
+- [x] Both tables have PAY_PER_REQUEST billing (no provisioned capacity)
+- [x] Both tables have SSE enabled
+- [x] Both tables have PITR enabled
+- [x] Both tables have `RemovalPolicy.RETAIN`
+- [x] Table names and ARNs exported as CfnOutput
+- [x] `cdk synth` produces valid CloudFormation with no errors
+- [x] No hardcoded ARNs or account IDs
 
 ---
 
