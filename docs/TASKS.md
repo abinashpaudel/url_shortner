@@ -35,7 +35,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 | 7 | Implement POST /api/links handler | [TASK-007](tasks/TASK-007.md) | TASK-006 | ✅ |
 | 8 | Implement GET /{code} redirect handler | [TASK-008](tasks/TASK-008.md) | TASK-006 | ✅ |
 | 9 | Implement DELETE /api/links/{code} handler | [TASK-009](tasks/TASK-009.md) | TASK-006 | ✅ |
-| 10 | Implement GET /health handler | [TASK-010](tasks/TASK-010.md) | TASK-001 | ⬜ |
+| 10 | Implement GET /health handler | [TASK-010](tasks/TASK-010.md) | TASK-001 | ✅ |
 | 11 | Add request middleware (requestId, logger, errorHandler) | [TASK-011](tasks/TASK-011.md) | TASK-001 | ✅ |
 
 ---

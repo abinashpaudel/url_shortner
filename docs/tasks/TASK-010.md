@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 30 minutes  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -27,12 +27,12 @@ Implement a lightweight health check endpoint. This endpoint is used by API Gate
 
 ## Acceptance Criteria
 
-- [ ] `GET /health` returns `200`
-- [ ] Response body contains `{ "status": "ok", "timestamp": "<ISO 8601>" }`
-- [ ] `timestamp` is the current time at the moment of the request (not build time)
-- [ ] Response time is <5ms (no I/O operations)
-- [ ] No DynamoDB calls made
-- [ ] No `any` types
+- [x] `GET /health` returns `200`
+- [x] Response body contains `{ "status": "ok", "timestamp": "<ISO 8601>" }`
+- [x] `timestamp` is the current time at the moment of the request (not build time)
+- [x] Response time is <5ms (no I/O operations)
+- [x] No DynamoDB calls made
+- [x] No `any` types
 
 ---
 

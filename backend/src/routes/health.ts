@@ -1,9 +1,9 @@
 import { Hono } from 'hono';
+import { healthHandler } from '../handlers/health';
 import type { AppEnv } from '../types/hono';
 
 const health = new Hono<AppEnv>();
 
-// Placeholder handler; replaced by the real handler in TASK-010.
-health.get('/health', (c) => c.json({ status: 'ok' }));
+health.get('/health', healthHandler);
 
 export default health;
