@@ -3,7 +3,7 @@
 **Scenario**: Greenfield  
 **Depends On**: TASK-001  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -50,15 +50,15 @@ interface LinkItem {
 
 ## Acceptance Criteria
 
-- [ ] All four methods implemented and exported
-- [ ] `getByCode` returns `null` (not throws) when item does not exist
-- [ ] `create` throws a recognisable error when item already exists (alias/code collision)
-- [ ] `incrementClickCount` does not read the current count — uses atomic `ADD`
-- [ ] Table name comes from environment variable, not hardcoded
-- [ ] DynamoDB client is a module-level singleton
-- [ ] `LinkItem` type is defined in `src/types/link.ts` and imported (not redefined)
-- [ ] No `any` types
-- [ ] All methods have JSDoc comments explaining their purpose and error behaviour
+- [x] All four methods implemented and exported
+- [x] `getByCode` returns `null` (not throws) when item does not exist
+- [x] `create` throws a recognisable error when item already exists (alias/code collision)
+- [x] `incrementClickCount` does not read the current count — uses atomic `ADD`
+- [x] Table name comes from environment variable, not hardcoded
+- [x] DynamoDB client is a module-level singleton
+- [x] `LinkItem` type is defined in `src/types/link.ts` and imported (not redefined)
+- [x] No `any` types
+- [x] All methods have JSDoc comments explaining their purpose and error behaviour
 
 ---
 
