@@ -7,7 +7,7 @@
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "node esbuild.config.js",
     "test": "jest --passWithNoTests",
-    "test:security": "jest --testPathPattern=security",
+    "test:security": "jest src/__tests__/security",
     "test:integration": "jest --testPathPattern=integration --forceExit --testTimeout=30000",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",

@@ -3,7 +3,7 @@
 **Scenario**: Ambiguous — "Make the links more secure"  
 **Depends On**: TASK-016, TASK-017, TASK-018  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -24,12 +24,12 @@ This file imports from the actual modules and runs focused tests on security pro
 
 ## Acceptance Criteria
 
-- [ ] File exists at `backend/src/__tests__/security/security.test.ts`
-- [ ] `npm run test:security` runs only this file
-- [ ] Every test case has a comment citing the threat ID from `THREAT_MODEL.md` (e.g. `// TM-002`)
-- [ ] All tests pass
-- [ ] No `any` types
-- [ ] File has ≥ 30 test cases
+- [x] File exists at `backend/src/__tests__/security/security.test.ts`
+- [x] `npm run test:security` runs only this file
+- [x] Every test case has a comment citing the threat ID from `THREAT_MODEL.md` (e.g. `// TM-002`)
+- [x] All tests pass
+- [x] No `any` types
+- [x] File has ≥ 30 test cases
 
 ---
 

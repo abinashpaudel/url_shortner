@@ -253,6 +253,9 @@ Full register with mitigations, ordered by risk:
 - **Mitigations**:
   1. `ValidationService` rejects any URL whose scheme is not exactly `http` or `https`
   2. URLs parsed with the `URL` constructor — invalid URLs rejected before scheme check
+  3. *(Added in TASK-016)* URLs with embedded credentials are rejected: in `https://google.com@evil.com` the browser goes to `evil.com`, a common phishing trick
+  4. *(Added in TASK-016)* Links back to the shortener itself are rejected, so a short link cannot hide its destination behind another short link or form a redirect loop
+  5. *(Added in TASK-016)* URLs containing control characters (CR, LF, tab, NUL) are rejected, and the stored URL is the parser's normalised, printable-ASCII form, so a stored link cannot inject response headers
   3. Test cases in security test suite cover: `javascript:`, `data:`, `vbscript:`, `file://`
 - **Residual Risk**: A valid HTTPS URL that itself contains malicious content (e.g. a phishing page) cannot be blocked without a URL scanning service. Noted in ASSUMPTIONS.md (OQ — malware scanning deferred).
 - **Status**: Mitigated (for scheme injection); Partially Mitigated (for content-level phishing)
@@ -314,7 +317,10 @@ Full register with mitigations, ordered by risk:
 - **Mitigations**:
   1. ValidationService blocks all RFC1918 IP ranges
   2. Blocks `localhost`, `127.0.0.1`, `0.0.0.0`
-  3. Blocks `169.254.169.254` (AWS IMDS)
+  3. Blocks `169.254.169.254` (AWS IMDS), including its IPv6 address `fd00:ec2::254`
+  4. *(Added in TASK-016)* Also blocks 100.64.0.0/10 (carrier-grade NAT), 198.18.0.0/15, multicast/reserved space (224.0.0.0 and above), and IPv6 unique-local, link-local and IPv4-mapped addresses
+  5. Alternative IP spellings (`0x7f.0.0.1`, `0177.0.0.1`, `2130706433`, `127.1`) are caught because the URL parser normalises them to dotted decimal before the check
+- **Residual Risk**: Only literal IPs and `localhost` are checked. A hostname whose DNS record points to a private address (for example `127.0.0.1.nip.io`) is accepted. Resolving DNS at creation time would not help, because the record can change afterwards (DNS rebinding). Impact is limited: the service never fetches the URL, so this cannot become SSRF against AWS. It only sends a visitor's own browser to an address on their network.
 - **Status**: Mitigated
 
 ---
@@ -341,12 +347,12 @@ Full register with mitigations, ordered by risk:
 - **Risk**: MEDIUM
 - **Mitigations**:
   1. Management tokens stored as SHA-256 hashes — raw tokens cannot be recovered
-  2. IP addresses stored as SHA-256 hashes — raw IPs cannot be recovered
+  2. IP addresses stored as SHA-256 hashes, never in raw form. **Limitation:** the hash is unsalted and the IPv4 space is only about 4.3 billion addresses, so an attacker who obtains the table can recover IPs by hashing every address, which takes minutes on a GPU. A keyed hash (HMAC-SHA-256 with a secret held outside the table) would prevent this. This is an open decision; see Residual Risks.
   3. No PII (names, emails, passwords) stored
   4. IAM policy: Lambda role has minimum necessary permissions, no `Scan` or `DescribeTable`
   5. SSE with AWS managed key — data encrypted at rest
   6. PITR enabled — allows rollback if data is tampered
-- **What an attacker gains from table data**: Original URLs (linkable to click patterns), device types, countries, timestamps. No credentials, no PII.
+- **What an attacker gains from table data**: Original URLs (linkable to click patterns), device types, countries, timestamps, and IP hashes that are recoverable by brute force (see item 2). No credentials. Management tokens cannot be recovered, because they are random 122-bit values, not drawn from a small space.
 - **Status**: Mitigated
 
 ---
@@ -527,13 +533,18 @@ The following risks are **accepted** after mitigations — meaning they remain b
 | Management token lost = no recovery | By design for anonymous use; user warned at creation | Product Decision |
 | DynamoDB TTL lag (up to 48h) | Lambda checks expiry at redirect time — belt-and-suspenders already in place | Engineer |
 | Lambda cold start latency spike | arm64 reduces it; provisioned concurrency available if needed | Engineer |
+| Unsalted IP hashes can be reversed by brute force over the IPv4 space | Open decision: switch `hashIp` to HMAC-SHA-256 with a secret in SSM or Secrets Manager. Small code change plus one secret. | Engineer |
+| Hostnames that resolve to private IPs via DNS are accepted (only literal IPs are blocked) | The service never fetches URLs, so there is no SSRF; impact is limited to a visitor's own browser. DNS checks at creation can be bypassed by rebinding. | Engineer |
 | No malware scanning of destination URLs | Deferred to future enhancement; documented | Engineer |
 
 ---
 
 ## 10. Security Testing Checklist
 
-### Unit Test Cases (implemented in `src/__tests__/security/`)
+### Unit Test Cases (implemented in `backend/src/__tests__/security/security.test.ts`)
+
+Run with `npm run test:security`. The suite runs the real HTTP app with an in-memory DynamoDB stand-in, and every test name cites its threat ID. The list below is the original plan; the suite implements it plus the TASK-016 additions (credentials in URLs, self-links, header injection, extra IP ranges).
+
 
 ```
 URL Validation:
