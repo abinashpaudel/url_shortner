@@ -85,7 +85,7 @@ Tasks are ordered by dependency. Do not start a task until all its dependencies 
 |---|------|------|-----------|--------|
 | 25 | Scaffold React frontend (Vite + TypeScript + Tailwind) | [TASK-025](tasks/TASK-025.md) | — | ✅ |
 | 26 | Implement typed API client | [TASK-026](tasks/TASK-026.md) | TASK-025 | ✅ |
-| 27 | Implement ShortenForm and ResultCard (Home page) | [TASK-027](tasks/TASK-027.md) | TASK-026 | ⬜ |
+| 27 | Implement ShortenForm and ResultCard (Home page) | [TASK-027](tasks/TASK-027.md) | TASK-026 | ✅ |
 | 28 | Implement Analytics Dashboard page | [TASK-028](tasks/TASK-028.md) | TASK-026 | ⬜ |
 
 ---

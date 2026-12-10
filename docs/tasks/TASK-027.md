@@ -3,7 +3,7 @@
 **Scenario**: Frontend  
 **Depends On**: TASK-026  
 **Estimated Effort**: 3 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -45,19 +45,25 @@ Implement the Home page (`/`) — the primary user-facing interface for creating
 
 ---
 
+## Implementation Notes
+
+- **Expiry is converted from local time to ISO 8601 UTC** before it is sent; `datetime-local` has no timezone and the API requires one.
+- **Added an "Already have a short link?" box** (`ExistingLinkForm`) that accepts a code or a full short URL and opens its analytics page. End users need a way back to a link created earlier.
+- The token is passed to the analytics page in React Router state. Tests check that it never appears in the URL, any `href`, `localStorage` or `sessionStorage`.
+
 ## Acceptance Criteria
 
-- [ ] Home page renders at `/`
-- [ ] Form submits to `useCreateLink` with correct payload
-- [ ] Submit button disabled during loading
-- [ ] ResultCard shown after successful creation with all fields
-- [ ] Short URL displayed and copyable
-- [ ] Management token displayed with copy button and warning
-- [ ] Management token is NOT in the URL bar
-- [ ] "View Analytics" navigates to `/analytics/{code}` and passes token via router state
-- [ ] Form error state displays `ApiError.message`
-- [ ] Expiry picker `min` is set to current datetime (can't pick past expiry)
-- [ ] No `any` types
+- [x] Home page renders at `/`
+- [x] Form submits to `useCreateLink` with correct payload
+- [x] Submit button disabled during loading
+- [x] ResultCard shown after successful creation with all fields
+- [x] Short URL displayed and copyable
+- [x] Management token displayed with copy button and warning
+- [x] Management token is NOT in the URL bar
+- [x] "View Analytics" navigates to `/analytics/{code}` and passes token via router state
+- [x] Form error state displays `ApiError.message`
+- [x] Expiry picker `min` is set to current datetime (can't pick past expiry)
+- [x] No `any` types
 
 ---
 
