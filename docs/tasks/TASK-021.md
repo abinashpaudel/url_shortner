@@ -3,7 +3,7 @@
 **Scenario**: Infrastructure  
 **Depends On**: TASK-020  
 **Estimated Effort**: 2 hours  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -53,18 +53,26 @@ Also requires the standard Lambda execution role (CloudWatch Logs write access) 
 
 ---
 
+## Implementation Notes
+
+- **Runtime is Node.js 24, not 20.** Node 20 reached end of life in April 2026 and Lambda has deprecated `nodejs20.x`. Node 24 is the current LTS. The esbuild target was raised to match.
+- **`ALLOWED_ORIGIN` is not set on the function.** CORS is enforced by API Gateway (TASK-022), so the Lambda never reads it; an unused variable would be misleading.
+- **Logs are kept 90 days** (THREAT_MODEL.md TM-011), in an explicitly managed log group.
+- **Account limit:** this account allows 10 concurrent Lambda executions in total. Bursts above that are throttled. Raising it is a Service Quotas request.
+- Verified after deploy by invoking the function directly with API Gateway v2 events: health 200, create 201, redirect 302, analytics 200, delete 204.
+
 ## Acceptance Criteria
 
-- [ ] Lambda function created with Node.js 20.x and arm64 architecture
-- [ ] Memory set to 256 MB, timeout 10 seconds
-- [ ] All four environment variables set
-- [ ] IAM policy has NO wildcard actions (no `dynamodb:*`)
-- [ ] IAM policy has NO wildcard resources (no `arn:aws:dynamodb:*`)
-- [ ] `dynamodb:Scan` is NOT in the policy (explicitly excluded)
-- [ ] `dynamodb:DescribeTable` is NOT in the policy
-- [ ] Lambda can write to CloudWatch Logs (standard execution role)
-- [ ] `cdk synth` produces valid CloudFormation with no errors
-- [ ] Lambda ARN exported as CfnOutput
+- [x] Lambda function created with Node.js 24.x (see notes) and arm64 architecture
+- [x] Memory set to 256 MB, timeout 10 seconds
+- [x] Environment variables set: LINKS_TABLE, ANALYTICS_TABLE, NODE_ENV (ALLOWED_ORIGIN omitted, see notes)
+- [x] IAM policy has NO wildcard actions (no `dynamodb:*`)
+- [x] IAM policy has NO wildcard resources (no `arn:aws:dynamodb:*`)
+- [x] `dynamodb:Scan` is NOT in the policy (explicitly excluded)
+- [x] `dynamodb:DescribeTable` is NOT in the policy
+- [x] Lambda can write to CloudWatch Logs (standard execution role)
+- [x] `cdk synth` produces valid CloudFormation with no errors
+- [x] Lambda ARN exported as CfnOutput
 
 ---
 

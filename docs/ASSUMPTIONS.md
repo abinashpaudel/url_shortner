@@ -97,6 +97,15 @@ the rationale, and any alternatives considered.
 
 ---
 
+## Decisions Recorded During Implementation
+
+| # | Decision | Rationale | Decided by |
+|---|----------|-----------|------------|
+| DI1 | **Keep unsalted SHA-256 for IP hashing** (no HMAC key) | Engineer's call after review. Known limitation: IPv4 hashes can be reversed by brute force; recorded as a residual risk in THREAT_MODEL.md (TM-008). | Engineer (after Group C review) |
+| DI2 | **Leave API Gateway's default `execute-api` URL enabled** for now | Engineer's call. Known limitation: callers using that URL bypass CloudFront and the WAF; API Gateway throttling still applies. | Engineer (after Group C review) |
+
+---
+
 ## Open Questions / Future Work
 
 | # | Item | Impact |
