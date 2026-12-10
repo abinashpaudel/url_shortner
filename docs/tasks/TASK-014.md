@@ -3,7 +3,7 @@
 **Scenario**: Brownfield  
 **Depends On**: TASK-008, TASK-013  
 **Estimated Effort**: 1 hour  
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 
 ---
 
@@ -41,15 +41,15 @@ The fire-and-forget is intentional. Under Lambda's execution model, in-flight pr
 
 ## Acceptance Criteria
 
-- [ ] Redirect handler still returns `302` with correct `Location` header
-- [ ] `AnalyticsService.recordClick` is called on every successful redirect
-- [ ] `LinkRepository.incrementClickCount` is called on every successful redirect
-- [ ] Analytics call is NOT awaited (fire-and-forget)
-- [ ] A failure in `AnalyticsService.recordClick` does NOT cause the redirect to return a non-302 status
-- [ ] A failure in `incrementClickCount` does NOT cause the redirect to return a non-302 status
-- [ ] `NOT_FOUND` and `EXPIRED` paths do NOT trigger analytics recording
-- [ ] All four header values (`ip`, `userAgent`, `referrer`, `country`) are extracted and passed to `recordClick`
-- [ ] No `any` types
+- [x] Redirect handler still returns `302` with correct `Location` header
+- [x] `AnalyticsService.recordClick` is called on every successful redirect
+- [x] `LinkRepository.incrementClickCount` is called on every successful redirect
+- [x] Analytics call is NOT awaited (fire-and-forget)
+- [x] A failure in `AnalyticsService.recordClick` does NOT cause the redirect to return a non-302 status
+- [x] A failure in `incrementClickCount` does NOT cause the redirect to return a non-302 status
+- [x] `NOT_FOUND` and `EXPIRED` paths do NOT trigger analytics recording
+- [x] All four header values (`ip`, `userAgent`, `referrer`, `country`) are extracted and passed to `recordClick`
+- [x] No `any` types
 
 ---
 

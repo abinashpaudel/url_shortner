@@ -364,6 +364,19 @@ describe('LinkService', () => {
     });
   });
 
+  describe('incrementClickCount', () => {
+    it('delegates to the repository', async () => {
+      repo.incrementClickCount.mockResolvedValue(undefined);
+      await service.incrementClickCount('abc123');
+      expect(repo.incrementClickCount).toHaveBeenCalledWith('abc123');
+    });
+
+    it('propagates repository errors', async () => {
+      repo.incrementClickCount.mockRejectedValue(new Error('boom'));
+      await expect(service.incrementClickCount('abc123')).rejects.toThrow('boom');
+    });
+  });
+
   describe('deleteLink', () => {
     const item: LinkItem = {
       code: 'abc123',

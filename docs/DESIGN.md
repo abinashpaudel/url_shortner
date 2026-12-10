@@ -381,22 +381,22 @@ API Gateway → Lambda → redirectHandler
     │       if item.expiresAt && item.expiresAt < Date.now()/1000
     │       → 410 Gone
     │
-    ├─► [Fire-and-forget — does NOT await, does NOT block redirect]
-    │   Promise.allSettled([
+    ├─► [Awaited in parallel, capped at 200 ms; failures logged, never surfaced]
+    │   Promise.race([Promise.allSettled([
     │     AnalyticsRepository.recordClick({
     │       pk: `LINK#${code}`,
     │       sk: `CLICK#${timestamp}#${nanoid(6)}`,
     │       timestamp, ipHash, userAgent, deviceType, referrer, country
     │     }),
     │     LinkRepository.incrementClickCount(code)
-    │   ]).catch(() => {}) ← swallowed; analytics failure never breaks redirect
+    │   ]), timeout(200ms)]) ← analytics failure or slowness never breaks redirect
     │
     └─► Return 302:
         Location: {originalUrl}
         Cache-Control: no-store
 ```
 
-> **Design note**: Analytics is intentionally non-blocking. The Lambda returns the 302 response immediately after scheduling the DynamoDB writes. Under Lambda's execution model the writes still complete before the function freezes (Lambda does not kill in-flight promises before the response is sent for HTTP API integrations with response streaming disabled). In the rare case of a cold-start kill, <0.1% of events may be lost — an acceptable trade-off documented in ASSUMPTIONS.md (A2).
+> **Design note (revised in TASK-014)**: The analytics writes are awaited, in parallel, before the 302 is returned. An earlier draft of this design used fire-and-forget on the assumption that in-flight promises complete after the response is sent. That is not how Lambda behaves: the execution environment is frozen as soon as the handler returns, so un-awaited writes are suspended and lost if that environment is not reused. The wait is capped at 200 ms and every error is caught and logged, so a slow or failing analytics write can never break a redirect. The cost is one parallel DynamoDB round trip (~5–10 ms). See ASSUMPTIONS.md (A2).
 
 ---
 

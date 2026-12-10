@@ -100,6 +100,14 @@ export class LinkService {
   }
 
   /**
+   * Adds one to the link's click counter. Called on each successful redirect.
+   * @throws on repository errors (the redirect handler catches and logs them).
+   */
+  async incrementClickCount(code: string): Promise<void> {
+    await this.repository.incrementClickCount(code);
+  }
+
+  /**
    * Deletes a link if the presented management token matches.
    * @throws AppError NOT_FOUND, UNAUTHORIZED
    */

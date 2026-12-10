@@ -18,7 +18,10 @@ export function createApp(services: Services): Hono<AppEnv> {
   app.route('/', health);
   app.route('/', linksRoutes(services.linkService));
   // Must stay last: '/:code' would otherwise shadow fixed single-segment routes.
-  app.route('/', redirectRoutes(services.linkService));
+  app.route(
+    '/',
+    redirectRoutes(services.linkService, services.analyticsService, services.redirectOptions),
+  );
 
   app.onError(errorHandler);
   app.notFound(notFoundHandler);

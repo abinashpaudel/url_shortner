@@ -13,7 +13,7 @@ the rationale, and any alternatives considered.
 | S1 | Use **AWS DynamoDB** as the sole data store | Serverless-native, no connection pooling needed for Lambda, scales to zero cost, single-digit ms reads | PostgreSQL (RDS) — ops overhead, cold connections; Redis — volatile, needs backup strategy |
 | S2 | Store URLs in a **single-table design** with composite keys | DynamoDB best practice; avoids table proliferation; enables efficient access patterns with GSIs | Multi-table — simpler mental model but more expensive and harder to manage at scale |
 | S3 | Use **DynamoDB TTL** for link expiration | Zero-cost, serverless expiry without a scheduler job | EventBridge + Lambda cleanup job — adds complexity and cost |
-| S4 | Analytics events stored in a **separate DynamoDB table** (`url-analytics`) | Keeps hot URL-resolution path fast; analytics writes are fire-and-forget; allows independent scaling | Same table as URLs — complicates access patterns; separate service (Kinesis) — overengineered for prototype |
+| S4 | Analytics events stored in a **separate DynamoDB table** (`url-analytics`) | Keeps the URL-resolution lookup small and fast; analytics writes are isolated from link data; allows independent scaling | Same table as URLs — complicates access patterns; separate service (Kinesis) — overengineered for prototype |
 
 ---
 
@@ -34,7 +34,7 @@ the rationale, and any alternatives considered.
 | # | Decision | Rationale | Alternatives Considered |
 |---|----------|-----------|------------------------|
 | A1 | Track per-click: **timestamp, IP, user-agent, referrer, country (from IP), device type** | Covers standard analytics requirements; derivable from request headers without user identity | Full geo-IP database — too heavy for Lambda; third-party analytics (Segment) — out of scope |
-| A2 | Analytics writes are **asynchronous (non-blocking)** on the redirect path | Redirect latency must not be penalized by analytics write; acceptable to lose <0.1% of events under extreme load | Synchronous write — adds 10–50 ms to every redirect |
+| A2 | Analytics writes are **awaited in parallel, capped at 200 ms, with all errors caught** on the redirect path. *(Revised in TASK-014; originally fire-and-forget.)* | Lambda freezes the execution environment as soon as the handler returns, so un-awaited writes are suspended and lost if the environment is not reused. Awaiting costs one parallel DynamoDB round trip (~5–10 ms). The cap and error handling keep the original goal: tracking can never fail or noticeably slow a redirect. | Fire-and-forget: loses events unpredictably on Lambda. Queue (SQS/Kinesis): still a network call per click, more infrastructure. |
 | A3 | Analytics **aggregation** (total clicks, unique IPs, top referrers, clicks by day) computed **at query time** using DynamoDB Query + scan reduction | Keeps writes simple; acceptable for prototype data volumes | Pre-aggregated counters — faster reads but complex write path; ElasticSearch — overengineered |
 | A4 | Analytics available via **REST API endpoint** (`GET /api/links/{code}/analytics`) | Directly consumable by a React dashboard | GraphQL — flexible but adds complexity |
 | A5 | **IP address is hashed (SHA-256)** before storage | Privacy best practice; still allows unique-visitor counting without storing raw PII | Store raw IP — simpler but a privacy/compliance risk |
